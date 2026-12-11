@@ -13,6 +13,7 @@
     btn.setAttribute('aria-expanded', String(open));
     btn.firstElementChild.textContent = open ? 'Close' : 'Menu';
     menu.classList.toggle('open', open);
+    document.querySelectorAll('.dd-btn').forEach((x) => x.setAttribute('aria-expanded', 'false'));
     document.body.classList.toggle('menu-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
   };

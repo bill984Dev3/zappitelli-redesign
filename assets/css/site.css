@@ -962,3 +962,22 @@ main .page-hero .is-reading>p,main .page-hero .wrap.is-reading>p{text-align:left
   .aw-carousel>[data-pos="-1"]{transform:translate(calc(-50% - min(31vw,130px)),-70%) scale(.5)!important}
 }
 @media (max-width:700px){.aw-carousel>*{width:min(250px,64vw)!important}.aw-carousel{height:270px!important;margin-top:20px!important}}
+/* Headings are never gold (beats the text link rule) */
+html body main :is(h1,h2,h3,h4,h5) a:not(.btn):not(.pc):not(.g-btn),html body main :is(h1,h2,h3,h4,h5) a:not(.btn):not(.pc):not(.g-btn):hover{color:var(--ink)!important;text-decoration:none!important}
+html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not(.pc):not(.g-btn){color:#fff!important}
+/* About team on phones: every person gets a full width card like Mike */
+@media (max-width:620px){.tm-grid>.tm,.tm-grid>.tm:first-child{width:100%!important;max-width:none!important}}
+/* ===== Phone menu, cleaned up: five big rows; Services and Company open only when tapped ===== */
+@media (max-width:1080px){
+  .menu>a:not(.nav-cta),.menu>a[href*="contact"],.menu .dd,.menu .dd+.dd{order:0!important}
+  .menu .dd{margin-top:0!important}
+  .menu .dd-btn{pointer-events:auto!important;display:flex!important;justify-content:space-between;align-items:center;width:100%;padding:16px 0!important;
+    border:0!important;border-bottom:1px dotted rgba(27,31,33,.35)!important;
+    font-family:var(--serif)!important;font-weight:800!important;font-size:1.45rem!important;letter-spacing:.05em!important;text-transform:uppercase;color:var(--ink)!important;font-variation-settings:"opsz" 11}
+  .menu .dd-btn::after{display:block!important;content:""!important;width:9px!important;height:9px!important;border:0!important;border-right:1.5px solid currentColor!important;border-bottom:1.5px solid currentColor!important;transform:rotate(45deg);margin:0 4px 6px 0!important;transition:transform .25s ease}
+  .menu .dd-btn[aria-expanded="true"]::after{transform:rotate(-135deg);margin:6px 4px 0 0!important}
+  .menu .dd-panel,.site-head.dd-off .menu .dd-panel{display:none!important}
+  .menu .dd-btn[aria-expanded="true"]+.dd-panel{display:block!important;padding:4px 0 10px 14px!important;border-bottom:1px dotted rgba(27,31,33,.35)}
+  .menu .dd-panel a{font-size:1.04rem!important;padding:12px 0!important}
+  .menu .dd-panel a:last-child{border-bottom:0}
+}
