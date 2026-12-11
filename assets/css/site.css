@@ -981,3 +981,13 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
   .menu .dd-panel a{font-size:1.04rem!important;padding:12px 0!important}
   .menu .dd-panel a:last-child{border-bottom:0}
 }
+/* Phone menu call to action: Contact Us first, call second */
+.menu-ctas{display:none}
+@media (max-width:1080px){
+  .menu>a.nav-cta{display:none!important}
+  .menu-ctas{order:6;display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px;width:100%}
+  .menu-ctas .btn{width:100%;justify-content:center;display:flex!important;min-height:54px;font-size:1.05rem!important}
+  .menu-ctas .mc-contact{background:var(--ink)!important;color:#fff!important;border:1px solid var(--ink)!important}
+  .menu-ctas .mc-call{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+}
+@media (max-width:1080px){.menu>a[href*="contact"]:not(.btn){display:none!important}}
