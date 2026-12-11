@@ -938,3 +938,27 @@ main .zh-dark p a:not(.btn){color:var(--link)!important}
 main .zh-dark :is(h1,h2,h3,h4,h5) a{color:var(--ink)!important}
 /* Page intros that run long read left aligned too */
 main .page-hero .is-reading>p,main .page-hero .wrap.is-reading>p{text-align:left!important}
+
+/* ===== Phones: home hero shows the whole house, copy sits below on dark ===== */
+@media (max-width:760px){
+  .hero{min-height:0!important;height:auto!important;display:block!important;padding-top:var(--head);background:var(--ink)}
+  .hero-media{position:relative!important;inset:auto!important;width:100%;aspect-ratio:3/2;height:auto!important}
+  .hero-media::after{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%)!important}
+  .hero-media img{top:0!important;height:100%!important;transform:none!important;object-position:center!important}
+  .hero-slides picture.is-on{animation:none!important}
+  .hero-copy{padding:30px max(var(--gut),20px) 8px!important;gap:22px!important;background:var(--ink)}
+  .hero-copy.hero-card{background:var(--ink)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .hero-logo-img{width:min(240px,62vw)!important}
+  main .hero h2.hero-tag.hero-tag{position:static!important;transform:none!important;margin:0!important;padding:18px 16px 34px!important;background:var(--ink);text-align:center}
+  body.is-home .site-head:not(.is-solid){background:var(--ink)!important}
+}
+/* ===== Phones: awards carousel keeps all three awards inside the screen ===== */
+@media (max-width:700px){
+  .aw-carousel{height:250px!important}
+  .aw-carousel img{width:130px!important;height:130px!important}
+  .aw-carousel>*{width:150px!important}
+  .aw-carousel>[data-pos="0"]{transform:translate(-50%,-55%) scale(1)!important}
+  .aw-carousel>[data-pos="1"]{transform:translate(calc(-50% + min(31vw,130px)),-70%) scale(.5)!important}
+  .aw-carousel>[data-pos="-1"]{transform:translate(calc(-50% - min(31vw,130px)),-70%) scale(.5)!important}
+}
+@media (max-width:700px){.aw-carousel>*{width:min(250px,64vw)!important}.aw-carousel{height:270px!important;margin-top:20px!important}}

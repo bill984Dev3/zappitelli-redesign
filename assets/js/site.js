@@ -92,7 +92,8 @@
     if (phone) {
       // Phones: whole photos, no zoom or drift (the home hero and testimonial backdrops still move)
       document.querySelectorAll(BG + ', ' + INLINE).forEach((el) => { if (!el.closest('.hero-media, .ts-slide')) el.style.transform = ''; });
-      items = [...document.querySelectorAll('.hero-media img, .ts-slide img')].map((el) => ({ el, k: el.closest('.hero-media') ? 0.5 : 0.35, bg: true }));
+      document.querySelectorAll('.hero-media img').forEach((el) => { el.style.transform = ''; });
+      items = [...document.querySelectorAll('.ts-slide img')].map((el) => ({ el, k: el.closest('.hero-media') ? 0.5 : 0.35, bg: true }));
       return;
     }
     items = [...document.querySelectorAll(BG)].map((el) => ({ el, k: el.closest('.hero-media') ? 0.5 : 0.35, bg: true }))
