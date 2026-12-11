@@ -871,3 +871,70 @@ main .is-reading>ul,main .is-reading>ol{padding-left:1.2em}
 /* Gold is only for text links: titles and headings that link stay ink */
 main :is(h1,h2,h3,h4,h5) a,main :is(h1,h2,h3,h4,h5) a:hover,main .pc-title,main .pc-title *{color:var(--ink)!important;text-decoration:none!important}
 .band :is(h1,h2,h3,h4,h5) a,.zh-dark :is(h1,h2,h3,h4,h5) a,.zh-char :is(h1,h2,h3,h4,h5) a,.zh-black :is(h1,h2,h3,h4,h5) a{color:inherit!important}
+
+/* ===================== Mobile experience ===================== */
+@media (max-width:1080px){
+  /* Menu button becomes an icon that turns into an X */
+  .menu-btn{position:relative;z-index:3;width:46px;height:46px;padding:0;border:1px solid currentColor;display:grid!important;place-items:center}
+  .menu-btn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .menu-btn::before,.menu-btn::after{content:"";position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .3s ease,top .3s ease}
+  .menu-btn::before{top:17px}
+  .menu-btn::after{top:27px}
+  .menu-btn[aria-expanded="true"]::before{top:22px;transform:rotate(45deg)}
+  .menu-btn[aria-expanded="true"]::after{top:22px;transform:rotate(-45deg)}
+  .site-head .brand{position:relative;z-index:3}
+  /* Full screen menu */
+  .menu{position:fixed!important;inset:0!important;top:0!important;z-index:-1!important;max-height:none!important;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+    background:var(--paper)!important;border:0!important;padding:calc(var(--head) + 12px) max(var(--gut),20px) calc(28px + env(safe-area-inset-bottom,0px))!important;
+    flex-direction:column;align-items:stretch;gap:0!important;opacity:0;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease}
+  .menu.open{display:flex!important;opacity:1;transform:none}
+  body.menu-open .site-head{background:var(--paper)!important;border-color:var(--line)!important}
+  body.menu-open .site-head .brand img{filter:none!important}
+  body.menu-open .site-head .menu-btn{color:var(--ink)!important}
+  /* Main links: big, in the heading face, dotted leaders between rows */
+  .menu>a:not(.nav-cta){order:1;display:flex!important;justify-content:space-between;align-items:center;width:100%;padding:16px 0!important;border-bottom:1px dotted rgba(27,31,33,.35)!important;
+    font-family:var(--serif)!important;font-weight:800!important;font-size:1.45rem!important;letter-spacing:.05em!important;text-transform:uppercase;color:var(--ink)!important;font-variation-settings:"opsz" 11}
+  .menu>a:not(.nav-cta)::after{content:"";width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px;flex:none}
+  .menu>a[href*="contact"]{order:2}
+  /* Service and company groups: always open, label plus dotted list */
+  .menu .dd{order:3;width:100%;margin-top:26px}
+  .menu .dd+.dd{order:4}
+  .menu .dd-btn{pointer-events:none;width:100%;padding:0 0 10px!important;border:0!important;border-bottom:1.5px solid var(--ink)!important;
+    font-family:var(--label)!important;font-weight:500!important;font-size:.8rem!important;letter-spacing:.22em!important;color:var(--muted)!important;text-align:left}
+  .menu .dd-btn::after{display:none}
+  .menu .dd-panel,.site-head.dd-off .menu .dd-panel{display:block!important;position:static;border:0;box-shadow:none;background:none;padding:0;min-width:0}
+  .menu .dd-panel a{display:flex;align-items:baseline;gap:10px;padding:13px 0!important;border-bottom:1px dotted rgba(27,31,33,.35);font:500 1.08rem var(--read)!important;color:var(--ink)!important;background:none!important}
+  .menu .dd-panel a::after{content:"";flex:1;order:1}
+  .menu .dd-panel a::before{content:"→";order:2;font-family:var(--sans);font-size:.95rem;color:var(--muted)}
+  .menu .dd-panel a[aria-current]{color:var(--link)!important}
+  /* Call button pinned at the end */
+  .menu>a.nav-cta{order:5;margin-top:30px!important;width:100%;justify-content:center;display:flex!important;padding:16px!important;font-size:1.05rem!important;background:var(--ink)!important;color:#fff!important}
+}
+@media (max-width:1080px) and (prefers-reduced-motion:reduce){.menu,.menu-btn::before,.menu-btn::after{transition:none}}
+
+@media (max-width:760px){
+  :root{--head:64px}
+  /* See the whole photo on phones: natural shape, no crop or zoom */
+  .page-hero .ph-media,.zh-split>.zh-media,.pc-img,.pair-img,.ab-img,.st-img{height:auto!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important}
+  .page-hero .ph-media img,.zh-split>.zh-media img,.pc-img img,.pair-img img,.ab-img img,.st-img img{position:static!important;display:block;width:100%!important;height:auto!important;transform:none!important;object-fit:contain!important;inset:auto!important}
+  .page-hero .ph-media::after,.zh-split>.zh-media::after{display:none}
+  /* Footer: compact two column layout */
+  .foot-grid{grid-template-columns:1fr 1fr!important;gap:32px 20px!important}
+  .foot-grid>div:first-child,.foot-grid>div:last-child{grid-column:1/-1}
+  .foot-grid>div:last-child ul{display:flex!important;flex-wrap:wrap;gap:8px 22px}
+  .foot-grid ul{gap:12px!important}
+  .foot-grid a{display:inline-block;padding:2px 0}
+  /* Comfortable tap targets and type */
+  .btn{min-height:48px}
+  main p,main li{font-size:1.06rem}
+  .cform input,.cform textarea{font-size:16px!important}
+  .tq{padding:28px 22px!important}
+}
+@media (max-width:1080px){
+  .menu{top:var(--head)!important;height:calc(100dvh - var(--head));padding-top:8px!important;border-top:1px solid var(--line)!important}
+}
+/* zh-dark sections are light grey: keep the readable gold there */
+main .zh-dark p a:not(.btn){color:var(--link)!important}
+main .zh-dark :is(h1,h2,h3,h4,h5) a{color:var(--ink)!important}
+/* Page intros that run long read left aligned too */
+main .page-hero .is-reading>p,main .page-hero .wrap.is-reading>p{text-align:left!important}

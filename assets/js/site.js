@@ -17,6 +17,9 @@
     document.body.style.overflow = open ? 'hidden' : '';
   };
   btn && btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  // Phone menu: any link closes it
+  menu && menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  window.addEventListener('resize', () => { if (window.innerWidth > 1080 && menu.classList.contains('open')) setMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); } });
 
   // Dropdowns
@@ -85,6 +88,13 @@
   const INLINE = '.pair-img img, .ab-img img, .st-img img';
   let items = [], ticking = false;
   const collect = () => {
+    const phone = window.matchMedia('(max-width: 760px)').matches;
+    if (phone) {
+      // Phones: whole photos, no zoom or drift (the home hero and testimonial backdrops still move)
+      document.querySelectorAll(BG + ', ' + INLINE).forEach((el) => { if (!el.closest('.hero-media, .ts-slide')) el.style.transform = ''; });
+      items = [...document.querySelectorAll('.hero-media img, .ts-slide img')].map((el) => ({ el, k: el.closest('.hero-media') ? 0.5 : 0.35, bg: true }));
+      return;
+    }
     items = [...document.querySelectorAll(BG)].map((el) => ({ el, k: el.closest('.hero-media') ? 0.5 : 0.35, bg: true }))
       .concat([...document.querySelectorAll(INLINE)].map((el) => ({ el, k: 0.09, bg: false })));
   };
@@ -108,7 +118,7 @@
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   window.zhParallax = () => { collect(); update(); };
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', () => window.zhParallax());
   window.zhParallax();
 })();
 // Home hero slideshow
@@ -218,7 +228,7 @@
 })();
 // Readability: blocks with long paragraphs read left aligned; short copy stays centered
 (() => {
-  const SKIP = '.aw-row,.aw-first,.tm,.pf-grid,.zh-steps,.zh-svc,.zh-card,.loop,.pair,.lightbox,.pc,.ab-svc,.st,.zh-stepcard,.pair-row,.tq,.ts-slide,blockquote,.band,.zh-black,.zh-char,.hero,.page-hero,.aw-carousel,.contact,.cm,.zh-award-item,footer,.closing,.zh-quote,.pres-q';
+  const SKIP = '.aw-row,.aw-first,.tm,.pf-grid,.zh-steps,.zh-svc,.zh-card,.loop,.pair,.lightbox,.pc,.ab-svc,.st,.zh-stepcard,.pair-row,.tq,.ts-slide,blockquote,.band,.zh-black,.zh-char,.hero,.aw-carousel,.cform,.ci-item,.cm,.zh-award-item,footer,.closing,.zh-quote,.pres-q';
   window.zhReading = () => {
     document.querySelectorAll('main .is-reading').forEach((e) => e.classList.remove('is-reading'));
     document.querySelectorAll('main p').forEach((p) => {
