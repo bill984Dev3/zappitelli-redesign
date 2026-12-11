@@ -244,3 +244,17 @@
 })();
 // Awards: load all carousel images up front
 document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loading = 'eager'; });
+// Read more toggle (phones)
+(() => {
+  window.zhReadMore = () => document.querySelectorAll('[data-rm-btn]').forEach((b) => {
+    if (b.dataset.bound) return; b.dataset.bound = '1';
+    const p = b.previousElementSibling;
+    b.addEventListener('click', () => {
+      const open = !p.classList.contains('is-open');
+      p.classList.toggle('is-open', open);
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Read less' : 'Read more';
+    });
+  });
+  window.zhReadMore();
+})();

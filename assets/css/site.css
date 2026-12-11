@@ -1024,3 +1024,14 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
 /* Phones: Our Info block keeps the page gutter */
 @media (max-width:760px){main .cinfo{padding-left:max(var(--gut),20px)!important;padding-right:max(var(--gut),20px)!important;box-sizing:border-box;width:100%}}
 @media (max-width:380px){main .hero h2.hero-tag.hero-tag{font-size:.8rem!important;padding-left:20px!important;padding-right:20px!important}}
+/* Read more (phones only): short intro so the homes show sooner */
+.rm-btn{display:none}
+@media (max-width:760px){
+  .rm:not(.is-open) .rm-rest{display:none}
+  .rm:not(.is-open) .rm-lead::after{content:"."}
+  .rm-btn{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:8px 0;background:none;border:0;border-bottom:1px solid currentColor;
+    font:500 .95rem var(--sans);color:var(--link);cursor:pointer}
+  .rm-btn::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-bottom:3px}
+  .rm-btn[aria-expanded="true"]::after{transform:rotate(-135deg);margin:3px 0 0}
+  main .page-hero.is-text{padding-bottom:36px!important}
+}
