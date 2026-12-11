@@ -258,3 +258,27 @@ document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loa
   });
   window.zhReadMore();
 })();
+// Community photo strips: one photo at a time with clear arrows and a counter
+(() => {
+  window.zhGal = () => document.querySelectorAll('.cm-strip').forEach((strip) => {
+    if (strip.dataset.gal) return; strip.dataset.gal = '1';
+    const n = strip.children.length;
+    if (n < 2) return;
+    const box = document.createElement('div'); box.className = 'cm-gal';
+    strip.parentNode.insertBefore(box, strip); box.appendChild(strip);
+    const bar = document.createElement('div'); bar.className = 'cm-bar';
+    bar.innerHTML = '<button class="cm-arrow cm-prev" type="button" aria-label="Previous photo"></button><span class="cm-count" aria-live="polite">1 / ' + n + ' photos</span><button class="cm-arrow cm-next" type="button" aria-label="Next photo"></button>';
+    box.appendChild(bar);
+    const count = bar.querySelector('.cm-count');
+    const idx = () => { const w = strip.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap || 0); return Math.round(strip.scrollLeft / (w || 1)); };
+    const go = (d) => { const i = Math.max(0, Math.min(n - 1, idx() + d)); strip.children[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); };
+    bar.querySelector('.cm-prev').addEventListener('click', () => go(-1));
+    bar.querySelector('.cm-next').addEventListener('click', () => go(1));
+    const upd = () => { const i = idx(); count.textContent = (i + 1) + ' / ' + n + ' photos'; bar.querySelector('.cm-prev').disabled = i <= 0; bar.querySelector('.cm-next').disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4; };
+    strip.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    window.addEventListener('resize', upd); upd();
+    strip.tabIndex = 0; strip.setAttribute('aria-label', 'Photos, use arrow keys');
+    strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  });
+  window.zhGal();
+})();

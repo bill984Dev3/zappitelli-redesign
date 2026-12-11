@@ -1035,3 +1035,40 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
   .rm-btn[aria-expanded="true"]::after{transform:rotate(-135deg);margin:3px 0 0}
   main .page-hero.is-text{padding-bottom:36px!important}
 }
+.foot-tel a{font-weight:600;font-size:1.08rem}
+@media (max-width:760px){main>section.contact{padding-left:max(var(--gut),20px)!important;padding-right:max(var(--gut),20px)!important}}
+/* Community photos: arrows and a counter so it is clear there are more */
+.cm-gal{width:100%;position:relative}
+.cm-strip{scrollbar-width:none}
+.cm-strip::-webkit-scrollbar{display:none}
+.cm-bar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.cm-count{font:500 .85rem var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-width:12ch;text-align:center}
+.cm-arrow{width:48px;height:48px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+.cm-arrow::before{content:"";width:10px;height:10px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+.cm-prev::before{transform:rotate(-135deg);margin-left:4px}
+.cm-next::before{transform:rotate(45deg);margin-right:4px}
+.cm-arrow:disabled{background:transparent;color:var(--ink);opacity:.3;cursor:default}
+@media (max-width:760px){
+  .cm-strip{gap:0!important;padding:0!important}
+  .cm-strip li{flex:0 0 100%!important;scroll-snap-align:start!important;background:var(--wash)!important}
+  .cm-strip img{aspect-ratio:3/2;object-fit:contain!important;background:var(--wash)}
+  .cm-bar{justify-content:space-between}
+}
+.cm-meta:empty{display:none}
+@media (max-width:760px){
+  main .cm-meta{justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;text-align:left!important}
+  main .cm-meta::before,main .cm-meta::after{display:none!important}
+}
+/* Phones: compact footer */
+@media (max-width:760px){
+  .site-foot{padding:40px max(var(--gut),20px) 24px!important}
+  .foot-grid{gap:22px 18px!important}
+  .foot-grid,.foot-grid p,.foot-grid a{font-size:.88rem!important;line-height:1.45!important}
+  .foot-grid ul{gap:7px!important}
+  .foot-grid a{padding:1px 0!important}
+  .foot-grid p{margin:0 0 4px!important}
+  .foot-grid .foot-h{font-size:.72rem!important;margin-bottom:8px!important}
+  .foot-logo{width:120px!important;margin-bottom:10px}
+  .foot-tel a{font-size:.98rem!important}
+  .foot-legal{margin-top:20px!important;padding-top:14px!important;font-size:.78rem!important}
+}
