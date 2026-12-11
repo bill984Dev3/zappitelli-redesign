@@ -1,0 +1,234 @@
+(() => {
+  const head = document.querySelector('[data-head]');
+  const btn = document.querySelector('[data-menu-btn]');
+  const menu = document.getElementById('menu');
+
+  // Solid header once the hero has scrolled away
+  const onScroll = () => head && head.classList.toggle('is-solid', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Menu
+  const setMenu = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.firstElementChild.textContent = open ? 'Close' : 'Menu';
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn && btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); } });
+
+  // Dropdowns
+  document.querySelectorAll('.dd-btn').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('.dd-btn').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    b.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd-btn').forEach((x) => x.setAttribute('aria-expanded', 'false')); });
+
+  // Close dropdowns after a menu link is used; reopen only after the pointer leaves
+  document.querySelectorAll('.dd-panel a, .menu > a').forEach((a) => a.addEventListener('click', () => {
+    document.querySelectorAll('.dd-btn').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    head && head.classList.add('dd-off');
+    a.blur();
+  }));
+  document.querySelectorAll('.dd-btn').forEach((d) => ['mouseenter', 'focus', 'click'].forEach((ev) => d.addEventListener(ev, () => head && head.classList.remove('dd-off'))));
+  window.addEventListener('pageshow', () => { document.querySelectorAll('.dd-btn').forEach((x) => x.setAttribute('aria-expanded', 'false')); });
+
+  // Portfolio filters
+  const grid = document.querySelector('[data-grid]');
+  document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    grid.classList.toggle('is-filtered', f !== 'all');
+    grid.querySelectorAll('li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.group !== f; });
+  }));
+
+  // Gallery lightbox
+  const lb = document.querySelector('[data-lightbox]');
+  if (lb) {
+    const shots = [...document.querySelectorAll('.g-btn')];
+    const img = lb.querySelector('img');
+    let i = 0;
+    const show = (n) => { i = (n + shots.length) % shots.length; img.src = shots[i].dataset.full; img.alt = shots[i].querySelector('img').alt; };
+    shots.forEach((s, n) => s.addEventListener('click', () => { show(n); lb.showModal(); }));
+    lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close());
+    lb.querySelector('[data-lb-prev]').addEventListener('click', () => show(i - 1));
+    lb.querySelector('[data-lb-next]').addEventListener('click', () => show(i + 1));
+    lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    lb.addEventListener('close', () => shots[i] && shots[i].focus());
+  }
+
+  // Contact form: opens the visitor's email app until a form service is connected
+  const form = document.querySelector('[data-form]');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone')}\n\n${d.get('message')}`;
+    window.location.href = `mailto:Build@MAZconstruction.com?subject=${encodeURIComponent('Project inquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
+    form.querySelector('[data-form-status]').textContent = 'Your email app is opening with your message. Send it from there.';
+  });
+})();
+(() => {
+  const s = document.querySelector('[data-slider]');
+  if (!s) return;
+  const t = s.querySelector('.ts-track');
+  const go = (d) => t.scrollBy({ left: d * t.clientWidth, behavior: 'smooth' });
+  s.querySelector('[data-prev]').addEventListener('click', () => go(-1));
+  s.querySelector('[data-next]').addEventListener('click', () => go(1));
+})();
+// Parallax on photos (off when the visitor prefers reduced motion)
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.zhParallax = () => {}; return; }
+  const BG = '.hero-media img, .ts-slide img, .ph-media:not(.is-contain) img, .zh-split > .zh-media img';
+  const INLINE = '.pair-img img, .ab-img img, .st-img img';
+  let items = [], ticking = false;
+  const collect = () => {
+    items = [...document.querySelectorAll(BG)].map((el) => ({ el, k: el.closest('.hero-media') ? 0.5 : 0.35, bg: true }))
+      .concat([...document.querySelectorAll(INLINE)].map((el) => ({ el, k: 0.09, bg: false })));
+  };
+  const update = () => {
+    const vh = window.innerHeight;
+    for (const it of items) {
+      const box = (it.bg ? it.el.parentElement : it.el.parentElement).getBoundingClientRect();
+      if (box.bottom < -100 || box.top > vh + 100) continue;
+      let off = (box.top + box.height / 2 - vh / 2) * -it.k;
+      if (it.el.parentElement.classList.contains('keep-top')) {
+        const room = Math.max(0, it.el.offsetHeight - box.height);
+        off = Math.max(-room, Math.min(0, -window.scrollY * 0.25));
+        it.el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
+        continue;
+      }
+      if (it.bg) { const room = Math.max(0, (it.el.offsetHeight - box.height) / 2); off = Math.max(-room, Math.min(room, off)); }
+      it.el.style.transform = it.bg ? `translate3d(0,${off.toFixed(1)}px,0)` : `translate3d(0,${off.toFixed(1)}px,0) scale(1.14)`;
+    }
+    ticking = false;
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.zhParallax = () => { collect(); update(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.zhParallax();
+})();
+// Home hero slideshow
+(() => {
+  let timer = null;
+  window.zhSlides = () => {
+    clearInterval(timer);
+    const box = document.querySelector('[data-slides]');
+    if (!box) return;
+    const slides = [...box.children];
+    if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    timer = setInterval(() => {
+      slides[i].classList.remove('is-on');
+      i = (i + 1) % slides.length;
+      const img = slides[i].querySelector('img');
+      if (img) img.loading = 'eager';
+      slides[i].classList.add('is-on');
+    }, 6000);
+  };
+  window.zhSlides();
+})();
+// Scroll cue at the bottom of each page top
+(() => {
+  window.zhCue = () => {
+    document.querySelectorAll('.scroll-cue').forEach((c) => c.remove());
+    const first = document.querySelector('main > section, main > .zh > section, main > article > section');
+    if (!first) return;
+    const host = first.querySelector('.ph-media') || first;
+    const onPhoto = (host.classList.contains('hero') || (host.classList.contains('ph-media') && !host.classList.contains('is-contain'))) && host.getBoundingClientRect().top < window.innerHeight - 160;
+    const b = document.createElement('button');
+    b.className = 'scroll-cue' + (onPhoto ? ' on-photo' : '');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Scroll down');
+    b.innerHTML = '<span class="sc-label">Scroll</span><span class="sc-line"></span><svg class="sc-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>';
+    b.addEventListener('click', () => {
+      const all = [...document.querySelectorAll('main section')];
+      const next = all.find((s) => s.getBoundingClientRect().top > first.getBoundingClientRect().bottom - 2);
+      const top = (next || first).getBoundingClientRect().top + window.scrollY - (document.querySelector('[data-head]').offsetHeight || 0);
+      window.scrollTo({ top: next ? top : first.getBoundingClientRect().bottom + window.scrollY, behavior: 'smooth' });
+    });
+    document.body.appendChild(b);
+  };
+  window.addEventListener('scroll', () => document.body.classList.toggle('scrolled', window.scrollY > 80), { passive: true });
+  window.zhCue();
+})();
+// Back to top button
+(() => {
+  const b = document.createElement('button');
+  b.className = 'to-top';
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Back to top');
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg>';
+  b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(b);
+  const tick = () => b.classList.toggle('show', window.scrollY > 600);
+  window.addEventListener('scroll', tick, { passive: true });
+  tick();
+})();
+// Awards carousel: the middle award is big and front, the others rotate around it
+(() => {
+  const timers = [];
+  window.zhAwards = () => {
+    timers.forEach(clearInterval); timers.length = 0;
+    document.querySelectorAll('.aw-list, .zh-badges').forEach((list) => {
+      const items = [...list.children];
+      if (items.length < 3) return;
+      list.classList.add('aw-carousel');
+      let cur = 0;
+      const n = items.length;
+      const paint = () => items.forEach((el, i) => {
+        let d = (i - cur + n) % n;
+        if (d > n / 2) d -= n;
+        el.dataset.pos = String(d);
+        el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      });
+      items.forEach((el, i) => el.addEventListener('click', () => { cur = i; paint(); }));
+      paint();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let paused = false;
+      list.addEventListener('mouseenter', () => { paused = true; });
+      list.addEventListener('mouseleave', () => { paused = false; });
+      timers.push(setInterval(() => { if (!paused) { cur = (cur + 1) % n; paint(); } }, 2800));
+    });
+  };
+  window.zhAwards();
+})();
+// Background drawings: the house once and the kitchen once per page, never repeated
+(() => {
+  window.zhBackdrops = () => {
+    const cands = [...document.querySelectorAll('main .page-hero, main .intro, main .ab-services, main .zh-light, main .zh-dark, main .ts-more, body.is-home main .pair')].filter((x) => !(document.body.classList.contains('is-home') && x.classList.contains('intro')));
+    cands.forEach((s) => s.classList.remove('bg-house', 'bg-kitchen'));
+    if (!cands.length) return;
+    const sections = [...document.querySelectorAll('main section')].filter((x) => !x.closest('.scroll-cue'));
+    const last = sections[sections.length - 1];
+    if (last && cands.includes(last) && last !== cands[0]) {
+      // the closing section before the footer always keeps the house drawing
+      last.classList.add('bg-house');
+      cands[0].classList.add('bg-kitchen');
+      return;
+    }
+    cands[0].classList.add('bg-house');
+    const second = cands.length > 2 ? cands[2] : cands[1];
+    if (second && second !== cands[0]) second.classList.add('bg-kitchen');
+  };
+  window.zhBackdrops();
+})();
+// Readability: blocks with long paragraphs read left aligned; short copy stays centered
+(() => {
+  const SKIP = '.aw-row,.aw-first,.tm,.pf-grid,.zh-steps,.zh-svc,.zh-card,.loop,.pair,.lightbox,.pc,.ab-svc,.st,.zh-stepcard,.pair-row,.tq,.ts-slide,blockquote,.band,.zh-black,.zh-char,.hero,.page-hero,.aw-carousel,.contact,.cm,.zh-award-item,footer,.closing,.zh-quote,.pres-q';
+  window.zhReading = () => {
+    document.querySelectorAll('main .is-reading').forEach((e) => e.classList.remove('is-reading'));
+    document.querySelectorAll('main p').forEach((p) => {
+      if (p.closest(SKIP) || p.classList.contains('lede')) return;
+      const lh = parseFloat(getComputedStyle(p).lineHeight) || 28;
+      if (p.getBoundingClientRect().height / lh >= 3.5) p.parentElement.classList.add('is-reading');
+    });
+  };
+  window.zhReading();
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(window.zhReading, 200); });
+})();
+// Awards: load all carousel images up front
+document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loading = 'eager'; });
