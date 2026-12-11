@@ -868,3 +868,6 @@ main .is-reading>ul,main .is-reading>ol{padding-left:1.2em}
 /* 6. Project gallery on phones: two columns so the page is not endless */
 @media (max-width:620px){.gallery{columns:2!important;column-gap:8px!important}.gallery li{margin-bottom:8px!important}}
 :root{--sec:clamp(64px,8vw,112px)}
+/* Gold is only for text links: titles and headings that link stay ink */
+main :is(h1,h2,h3,h4,h5) a,main :is(h1,h2,h3,h4,h5) a:hover,main .pc-title,main .pc-title *{color:var(--ink)!important;text-decoration:none!important}
+.band :is(h1,h2,h3,h4,h5) a,.zh-dark :is(h1,h2,h3,h4,h5) a,.zh-char :is(h1,h2,h3,h4,h5) a,.zh-black :is(h1,h2,h3,h4,h5) a{color:inherit!important}
