@@ -1010,3 +1010,14 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
   main :is(.tq,.ts-slide) footer,main :is(.tq,.ts-slide) footer *{text-align:right!important}
   main .ts-nav,main .ts-controls{justify-content:center!important}
 }
+/* Phones: compact testimonial letters (smaller type, tighter ruled lines) */
+@media (max-width:760px){
+  main .tq,main .ts-slide blockquote{padding:30px 20px 22px!important;background-image:repeating-linear-gradient(180deg,transparent 0,transparent 25px,rgba(27,31,33,.07) 25px,rgba(27,31,33,.07) 26px)!important;background-position:0 12px!important}
+  main .tq p,main .ts-slide blockquote p{font-size:.98rem!important;line-height:26px!important;margin:0 0 26px!important}
+  main .tq p:last-of-type,main .ts-slide blockquote p:last-of-type{margin-bottom:6px!important}
+  main .tq footer,main .ts-slide blockquote footer{font-size:1.65rem!important}
+  main .tq-list{gap:32px!important}
+  main .ts-slide blockquote{margin:48px 16px 80px!important}
+  main .ts-slide{min-height:0!important}
+}
+@media (max-width:760px){main .tq,main .ts-slide blockquote{background-position:0 3px!important}}
