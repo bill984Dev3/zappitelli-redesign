@@ -991,3 +991,22 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
   .menu-ctas .mc-call{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
 }
 @media (max-width:1080px){.menu>a[href*="contact"]:not(.btn){display:none!important}}
+
+/* ===== Phones: one alignment. Everything reads left aligned; self contained cards and the home hero stay centered ===== */
+@media (max-width:760px){
+  main :is(section,div,p,h1,h2,h3,h4,h5,ul,ol,li,blockquote,figcaption,span,small,strong,em,summary,footer,header,article,nav){text-align:left!important}
+  main :is(.hero,.pc,.st,.zh-stepcard,.aw-row,.aw-first li,.tm,.ab-svc,.pair-row,.aw-carousel,.aw-list li,.zh-award-item,.filters,.gallery,.zh-steps>div),
+  main :is(.hero,.pc,.st,.zh-stepcard,.aw-row,.aw-first li,.tm,.ab-svc,.pair-row,.aw-carousel,.aw-list li,.zh-award-item,.filters,.gallery,.zh-steps>div) *{text-align:center!important}
+  main :is(.page-hero .wrap,.intro,.intro-body,.sec-head,.contact,.ci-item,.closing,.pj-next a,.cm,.cm-head,.pres,.press-item,.zh-svcrow,.zh-pa-wrap,.pj-specs.is-tl,.zh-narrow,.zh-in){align-items:flex-start!important}
+  main :is(.hero-actions,.ci-row,.ci-grid,.pj-specs){justify-content:flex-start!important}
+  main :is(.zh-eye,.ph-eyebrow,.intro-h1){justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;max-width:none!important}
+  main :is(h1,h2,h3,.ph-title,.h-sec,.lede,.ph-lede,.sec-sub){margin-left:0!important;margin-right:0!important}
+  main :is(.hero,.pc,.st,.zh-stepcard,.aw-row,.tm,.ab-svc,.pair-row) :is(h1,h2,h3,.lede){margin-left:auto!important;margin-right:auto!important}
+  main .contact>*{align-self:stretch}
+  main .pj-specs.is-tl{align-items:flex-start!important}
+}
+@media (max-width:760px){
+  main .aw-carousel{align-self:stretch!important;width:100%!important}
+  main :is(.tq,.ts-slide) footer,main :is(.tq,.ts-slide) footer *{text-align:right!important}
+  main .ts-nav,main .ts-controls{justify-content:center!important}
+}
