@@ -1072,3 +1072,10 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
   .foot-tel a{font-size:.98rem!important}
   .foot-legal{margin-top:20px!important;padding-top:14px!important;font-size:.78rem!important}
 }
+/* Phones: Bodoni hairlines get very thin at small sizes; thicken them and size section headings up */
+@media (max-width:760px){
+  .ph-title,.h-sec,main h2:not(.zh-areas h2),.cm-name,main .hero h2.hero-tag.hero-tag,.menu>a:not(.nav-cta),.menu .dd-btn,.zh-num,.st-num{
+    -webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
+  main h2.h-sec,main .zh-sec h2,main section>h2,main .wrap>h2,main h2:not(.zh-areas h2):not(.hero-tag){font-size:1.5rem!important;line-height:1.18!important;letter-spacing:.04em!important}
+  .ph-title{-webkit-text-stroke:.6px currentColor}
+}
