@@ -1117,3 +1117,8 @@ html.lbx-lock,html.lbx-lock body{overflow:hidden}
   .lbx-slide{padding:0 100px 24px}
 }
 @media (prefers-reduced-motion:reduce){.lbx[open]{animation:none}}
+/* Desktop: home intro runs wider so the short lines do not feel cramped */
+@media (min-width:761px){
+  body.is-home main .intro .lede{max-width:900px!important}
+  body.is-home main .intro .intro-body,body.is-home main .intro .intro-body p{max-width:960px!important}
+}
