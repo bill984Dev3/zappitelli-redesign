@@ -49,21 +49,6 @@
     grid.querySelectorAll('li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.group !== f; });
   }));
 
-  // Gallery lightbox
-  const lb = document.querySelector('[data-lightbox]');
-  if (lb) {
-    const shots = [...document.querySelectorAll('.g-btn')];
-    const img = lb.querySelector('img');
-    let i = 0;
-    const show = (n) => { i = (n + shots.length) % shots.length; img.src = shots[i].dataset.full; img.alt = shots[i].querySelector('img').alt; };
-    shots.forEach((s, n) => s.addEventListener('click', () => { show(n); lb.showModal(); }));
-    lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close());
-    lb.querySelector('[data-lb-prev]').addEventListener('click', () => show(i - 1));
-    lb.querySelector('[data-lb-next]').addEventListener('click', () => show(i + 1));
-    lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
-    lb.addEventListener('close', () => shots[i] && shots[i].focus());
-  }
-
   // Contact form: opens the visitor's email app until a form service is connected
   const form = document.querySelector('[data-form]');
   if (form) form.addEventListener('submit', (e) => {
@@ -281,4 +266,55 @@ document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loa
     strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
   });
   window.zhGal();
+})();
+
+// Photo viewer: full screen, swipe or arrows, counter, big close
+(() => {
+  let dlg, track, count, prev, next, shots = [], cur = 0, lastFocus = null, pushed = false;
+  const build = () => {
+    dlg = document.createElement('dialog');
+    dlg.className = 'lbx';
+    dlg.setAttribute('aria-label', 'Photo viewer');
+    dlg.innerHTML = '<div class="lbx-top"><span class="lbx-count" aria-live="polite"></span><button class="lbx-close" type="button" aria-label="Close photos"></button></div>'
+      + '<ul class="lbx-track"></ul>'
+      + '<div class="lbx-nav"><button class="lbx-arrow lbx-prev" type="button" aria-label="Previous photo"></button><button class="lbx-arrow lbx-next" type="button" aria-label="Next photo"></button></div>';
+    document.body.appendChild(dlg);
+    track = dlg.querySelector('.lbx-track'); count = dlg.querySelector('.lbx-count');
+    prev = dlg.querySelector('.lbx-prev'); next = dlg.querySelector('.lbx-next');
+    dlg.querySelector('.lbx-close').addEventListener('click', () => close());
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    dlg.addEventListener('close', () => { document.documentElement.classList.remove('lbx-lock'); if (lastFocus) lastFocus.focus({ preventScroll: true }); });
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    window.addEventListener('popstate', () => { if (dlg.open) { pushed = false; close(); } });
+    window.addEventListener('resize', () => { if (dlg.open) track.scrollLeft = cur * track.clientWidth; });
+  };
+  const load = (i) => { const li = track.children[i]; if (li && !li.firstChild.src) li.firstChild.src = li.dataset.src; };
+  const sync = () => {
+    const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
+    cur = Math.max(0, Math.min(shots.length - 1, i));
+    count.textContent = (cur + 1) + ' / ' + shots.length;
+    prev.disabled = cur === 0; next.disabled = cur === shots.length - 1;
+    load(cur); load(cur + 1); load(cur - 1);
+  };
+  const go = (i) => { if (i < 0 || i >= shots.length) return; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); };
+  const open = (i) => {
+    if (!dlg) build();
+    track.innerHTML = shots.map((s) => '<li class="lbx-slide" data-src="' + s.dataset.full + '"><img alt=""></li>').join('');
+    [...track.children].forEach((li, n) => { li.firstChild.alt = shots[n].querySelector('img').alt; });
+    lastFocus = document.activeElement;
+    document.documentElement.classList.add('lbx-lock');
+    dlg.showModal();
+    track.style.scrollBehavior = 'auto'; track.scrollLeft = i * track.clientWidth; track.style.scrollBehavior = '';
+    cur = i; sync();
+    try { history.pushState({ lbx: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
+  };
+  const close = () => { if (!dlg || !dlg.open) return; dlg.close(); if (pushed) { pushed = false; history.back(); } };
+  window.zhViewer = () => {
+    shots = [...document.querySelectorAll('main .g-btn')];
+    shots.forEach((s, n) => { if (s.dataset.vw) return; s.dataset.vw = '1'; s.addEventListener('click', () => open(n)); });
+  };
+  window.zhViewer();
 })();
