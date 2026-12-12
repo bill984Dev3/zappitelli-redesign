@@ -1079,3 +1079,13 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
   main h2.h-sec,main .zh-sec h2,main section>h2,main .wrap>h2,main h2:not(.zh-areas h2):not(.hero-tag){font-size:1.5rem!important;line-height:1.18!important;letter-spacing:.04em!important}
   .ph-title{-webkit-text-stroke:.6px currentColor}
 }
+/* Phones: same weight boost on every section heading (simple selectors so every browser applies them) */
+@media (max-width:760px){
+  main h2,main .h-sec,main .cm-name,main .zh-sec h2,main section h2{-webkit-text-stroke:.6px currentColor;paint-order:stroke fill}
+  main .h-sec,main .zh-sec h2,main .wrap>h2,main section>h2,main .sec-head h2,main .intro h2,main .closing h2,main .cform h2{font-size:1.5rem!important;line-height:1.18!important;letter-spacing:.04em!important}
+}
+@media (max-width:760px){
+  main h2,main .h-sec,main .cm-name{-webkit-text-stroke:.65px currentColor!important}
+  main .hero h2.hero-tag{-webkit-text-stroke:.4px currentColor!important}
+  main .zh-stepcard h2,main .st h2,main .zh-areas h2{-webkit-text-stroke:0!important}
+}
