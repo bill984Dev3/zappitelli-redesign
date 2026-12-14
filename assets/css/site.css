@@ -1145,3 +1145,8 @@ main .page-hero.is-text+section.cm{padding-top:24px!important}
 main .page-hero.is-text+section.cm::before{display:none!important}
 @media (max-width:760px){main .cm-empty .cm-next{justify-content:flex-start}}
 main .cm-empty p:first-child{font-size:clamp(1.25rem,1.8vw,1.55rem)!important;color:var(--ink)!important}
+/* Project pages: lead photo starts at the top of the house and fits the first screen */
+@media (min-width:761px){
+  .ph-media.pj-hero{aspect-ratio:auto;height:min(72vh,calc(100vw * .56));margin-top:28px}
+  .ph-media.pj-hero img{top:0;height:115%;object-position:center top}
+}
