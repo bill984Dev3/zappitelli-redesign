@@ -318,3 +318,27 @@ document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loa
   };
   window.zhViewer();
 })();
+// YouTube player: opens in a full screen dialog; nothing from YouTube loads until someone presses play
+(() => {
+  let dlg;
+  const close = () => { if (!dlg || !dlg.open) return; dlg.querySelector('.vbx-frame').innerHTML = ''; dlg.close(); document.documentElement.classList.remove('lbx-lock'); };
+  const open = (id, start) => {
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'vbx'; dlg.setAttribute('aria-label', 'Video');
+      dlg.innerHTML = '<button class="vbx-close" type="button" aria-label="Close video"></button><div class="vbx-frame"></div>';
+      document.body.appendChild(dlg);
+      dlg.querySelector('.vbx-close').addEventListener('click', close);
+      dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    }
+    const q = 'autoplay=1&rel=0&playsinline=1' + (start ? '&start=' + start : '');
+    dlg.querySelector('.vbx-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?' + q + '" title="Zappitelli Homes video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    document.documentElement.classList.add('lbx-lock');
+    dlg.showModal();
+  };
+  window.zhVideo = () => document.querySelectorAll('[data-yt]').forEach((b) => {
+    if (b.dataset.vb) return; b.dataset.vb = '1';
+    b.addEventListener('click', () => open(b.dataset.yt, b.dataset.start));
+  });
+  window.zhVideo();
+})();
