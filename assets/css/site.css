@@ -1138,3 +1138,10 @@ main h3.cm-name{font-size:clamp(1.15rem,1.6vw,1.4rem)!important}
 @media (max-width:760px){main h2.cm-group-h{font-size:1.85rem!important}main h3.cm-name{font-size:1.25rem!important}}
 html body main section.cm-group h2.h-sec.cm-group-h{font-size:clamp(1.9rem,3.2vw,2.7rem)!important;line-height:1.1!important;margin-bottom:6px!important}
 @media (max-width:760px){html body main section.cm-group h2.h-sec.cm-group-h{font-size:1.85rem!important}}
+/* Available Homes: empty state with next steps */
+main .cm-empty .cm-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px!important;padding:0!important}
+main .cm-next .btn-ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+main .page-hero.is-text+section.cm{padding-top:24px!important}
+main .page-hero.is-text+section.cm::before{display:none!important}
+@media (max-width:760px){main .cm-empty .cm-next{justify-content:flex-start}}
+main .cm-empty p:first-child{font-size:clamp(1.25rem,1.8vw,1.55rem)!important;color:var(--ink)!important}
