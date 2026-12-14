@@ -19,7 +19,12 @@
     },
     {
       "source": "/portfolio-home/two-zero-eight-goshen/",
-      "destination": "/portfolio-home/goshen-custom-home/",
+      "destination": "/portfolio-home/goshen-custom-home-west-goshen-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/goshen-custom-home/",
+      "destination": "/portfolio-home/goshen-custom-home-west-goshen-pa/",
       "permanent": true
     },
     {
