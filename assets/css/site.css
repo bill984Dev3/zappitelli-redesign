@@ -1122,3 +1122,19 @@ html.lbx-lock,html.lbx-lock body{overflow:hidden}
   body.is-home main .intro .lede{max-width:900px!important}
   body.is-home main .intro .intro-body,body.is-home main .intro .intro-body p{max-width:960px!important}
 }
+/* Our Homes: Available / Coming Soon / Past groups */
+main .cm-group{padding-top:clamp(48px,6vw,88px);padding-bottom:0;text-align:center}
+main .cm-group+.cm,main .cm-group+.cm-empty{padding-top:24px}
+main .cm-group-h{margin:0}
+main .cm-empty p{text-align:center;font:500 1.15rem var(--read);color:var(--muted);margin:0;padding:18px 0 8px}
+main h3.cm-name{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(1.3rem,2vw,1.7rem)!important;font-variation-settings:"opsz" 11}
+@media (max-width:760px){main .cm-group,main .cm-empty p{text-align:left!important}main h3.cm-name{-webkit-text-stroke:.6px currentColor}}
+main section.cm-group{padding-bottom:0!important;padding-top:clamp(56px,7vw,96px)!important}
+main section.cm-group+section::before{display:none!important}
+main section.cm-group+section{padding-top:28px!important}
+main section.cm-empty{padding-bottom:clamp(24px,3vw,40px)!important}
+main h2.cm-group-h{font-size:clamp(1.9rem,3.2vw,2.7rem)!important;line-height:1.1!important}
+main h3.cm-name{font-size:clamp(1.15rem,1.6vw,1.4rem)!important}
+@media (max-width:760px){main h2.cm-group-h{font-size:1.85rem!important}main h3.cm-name{font-size:1.25rem!important}}
+html body main section.cm-group h2.h-sec.cm-group-h{font-size:clamp(1.9rem,3.2vw,2.7rem)!important;line-height:1.1!important;margin-bottom:6px!important}
+@media (max-width:760px){html body main section.cm-group h2.h-sec.cm-group-h{font-size:1.85rem!important}}

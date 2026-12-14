@@ -1,6 +1,93 @@
 {
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/portfolio-home/paoli-road/",
+      "destination": "/portfolio-home/berwyn-paoli-road-spec-home-easttown-township-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/eight-zero-five-springdale/",
+      "destination": "/portfolio-home/commercial-project-exton-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/reimagined-contemporary-barnhouse/",
+      "destination": "/portfolio-home/contemporary-barnhouse-timber-mill-east-goshen-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/two-zero-eight-goshen/",
+      "destination": "/portfolio-home/goshen-custom-home/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/goshenville-custom/",
+      "destination": "/portfolio-home/goshenville-custom-east-goshen-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/greenhill-station-four/",
+      "destination": "/portfolio-home/green-hill-station-four-west-goshen-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/green-hill-station-one/",
+      "destination": "/portfolio-home/green-hill-station-one-west-goshen-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/greenhill-station-three/",
+      "destination": "/portfolio-home/green-hill-station-three-west-goshen-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/greenhill-station-two/",
+      "destination": "/portfolio-home/green-hill-station-two-west-goshen-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/six-three-nine-gulph-estates/",
+      "destination": "/portfolio-home/gulph-estates-wayne-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/six-one-zero-conshy/",
+      "destination": "/portfolio-home/home-renovation-penn-valley-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/three-one-one-larchwood/",
+      "destination": "/portfolio-home/larchwood-west-chester-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/lenape-road/",
+      "destination": "/portfolio-home/lenape-road-renovation-west-chester-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/six-three-five-modern-farm/",
+      "destination": "/portfolio-home/modern-farm-house-wayne-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/six-zero-four-anthony-drive/",
+      "destination": "/portfolio-home/plymouth-meeting-first-floor-renovation/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/one-six-seven-pugh/",
+      "destination": "/portfolio-home/pugh-road-custom-home-wayne-pa/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/reinvented-1796-farmhouse-cottage/",
+      "destination": "/portfolio-home/reinvented-1796-farmhouse-cottage-west-chester-pa/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
