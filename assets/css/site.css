@@ -1173,11 +1173,11 @@ main .cm-empty p:first-child{font-size:clamp(1.25rem,1.8vw,1.55rem)!important;co
 .vbx-close::before,.vbx-close::after{content:"";position:absolute;left:13px;right:13px;top:23px;height:1.5px;background:currentColor}
 .vbx-close::before{transform:rotate(45deg)}.vbx-close::after{transform:rotate(-45deg)}
 
-/* About: image sizes mirror staging About (boxed 16:9 video, 3:2 headshots, 50/50 service rows) */
+/* About: image sizes mirror staging About (boxed 16:9 video, 4:5 headshots, 50/50 service rows) */
 html body main .page-hero .ph-media.ab-vid{width:min(1445px,calc(100% - 2*max(5vw,16px)));margin:28px auto 0;aspect-ratio:16/9;height:auto;max-height:none}
 html body main .page-hero .ph-media.ab-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:none}
 html body main section.ab-team{max-width:1445px}
-html body main .ab-team .tm-img{aspect-ratio:3/2}
+html body main .ab-team .tm-img{aspect-ratio:4/5}
 html body main .ab-team .tm-img img{object-position:center}
 @media (min-width:901px){html body main .ab-team .tm-grid>.tm{width:calc(25% - 21px)}html body main .ab-team .tm-grid>.tm:nth-child(-n+3){width:calc(33.333% - 19px)}}
 @media (min-width:761px){
