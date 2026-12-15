@@ -1,5 +1,7 @@
 name: fetch-images
-on: workflow_dispatch
+on:
+  push:
+    paths: ['img-manifest.json']
 permissions:
   contents: write
 jobs:
