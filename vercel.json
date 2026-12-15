@@ -3,6 +3,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/company/",
+      "destination": "/company/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-home/",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
       "source": "/portfolio-home/paoli-road/",
       "destination": "/portfolio-home/berwyn-paoli-road-spec-home-easttown-township-pa/",
       "permanent": true
