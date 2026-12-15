@@ -352,12 +352,24 @@ document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loa
       h.style.removeProperty('font-size'); h.classList.remove('is-fit');
       if (window.innerWidth < 761) return;
       h.classList.add('is-fit');
-      const box = h.parentElement.clientWidth - 8;
+      const pcs = getComputedStyle(h.parentElement);
+      const box = h.parentElement.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight) - 2;
       let fs = parseFloat(getComputedStyle(h).fontSize);
       while (h.getBoundingClientRect().width > box && fs > 22) { fs -= 1; h.style.setProperty('font-size', fs + 'px', 'important'); }
+      if (h.getBoundingClientRect().width > box) { h.classList.remove('is-fit'); h.style.removeProperty('font-size'); }
     });
   };
   window.zhFitTitle();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(window.zhFitTitle);
   let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(window.zhFitTitle, 150); });
+})();
+// Phones: a page opened from the menu always starts at the top
+(() => {
+  try {
+    const nt = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!location.hash && nt && nt.type === 'navigate') {
+      requestAnimationFrame(() => { if (window.scrollY > 4) window.scrollTo(0, 0); });
+      window.addEventListener('load', () => { if (window.scrollY > 4) window.scrollTo(0, 0); });
+    }
+  } catch (e) {}
 })();
