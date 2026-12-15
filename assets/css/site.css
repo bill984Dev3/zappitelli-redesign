@@ -1335,3 +1335,7 @@ html body main :is(.pair-copy,.ab-svc>div)>h2::after,html body main :is(.pair-co
 html body main .pair-copy>h2.h-sec::after{margin-left:0!important;margin-right:auto!important}
 @media (min-width:821px){html body main .pair-copy>h2.h-sec::after{margin-inline:auto!important}}
 html body main :is(.pair-copy,.ab-svc>div)>h2+p{margin-top:0!important}
+/* Contact title: two clean lines at every size */
+html body main .contact-top .ph-title{max-width:none!important}
+html body main .contact-top .ph-title br+ *,html body main .contact-top .ph-title{text-wrap:balance}
+@media (max-width:760px){html body main .contact-top .ph-title br{display:none}}
