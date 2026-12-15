@@ -1204,3 +1204,48 @@ html body main h2{text-wrap:balance}
 html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,section.wrap)>h2:not(.q1):not(.q2):not(.q3):has(+p)::after{content:"";display:block;width:60px;height:1px;background:currentColor;opacity:.45;margin:26px auto 0}
 html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,section.wrap)>h2:not(.q1):not(.q2):not(.q3)+p{margin-top:30px!important}
 html body main :is(.zh-narrow,.zh-in,.zh-block,.closing):has(>h2)>p{text-align:center!important;line-height:1.8;max-width:64ch;margin-inline:auto}
+
+/* Step number badges: clear space between the badge (and its outer ring) and the step title */
+html body main .steps .st .st-num,html body main .zh-steps .zh-num{margin-bottom:40px!important}
+@media (max-width:760px){html body main .steps .st .st-num,html body main .zh-steps .zh-num{margin-bottom:32px!important}}
+html body main :is(.zh-stepcard,.st-body,.st)>h2+p,html body main .zh-steps>div>h2+p{margin-top:14px!important}
+
+/* About headshots: exact zoom and framing from the staging About page (4:5 tiles, per person scale) */
+html body main .ab-team .tm-img{aspect-ratio:4/5!important;position:relative;overflow:hidden;clip-path:inset(0)}
+html body main .ab-team .tm-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.6);transform-origin:50% 18%}
+html body main .ab-team .tm-michael .tm-img img{transform:scale(1.3)}
+html body main .ab-team .tm-lauren .tm-img img{transform:translateX(2.5%) scale(1.4)}
+html body main .ab-team .tm-toni .tm-img img{transform:scale(1.35)}
+html body main .ab-team .tm-matt .tm-img img{transform:translateX(14.5%) scale(1.6)}
+html body main .ab-team .tm-doug .tm-img img{transform:scale(1.35);object-position:53% 20%}
+html body main .ab-team .tm-nico .tm-img img{transform:translateX(7.5%) scale(1.6)}
+html body main .ab-team .tm-mikey .tm-img img{transform:translateY(-8%) scale(1.6)}
+@media (min-width:768px) and (max-width:1024px){html body main .ab-team .tm-grid>.tm,html body main .ab-team .tm-grid>.tm:nth-child(-n+3){width:calc(50% - 14px)!important}}
+@media (max-width:767px){html body main .ab-team .tm-grid{gap:40px}html body main .ab-team .tm-grid>.tm,html body main .ab-team .tm-grid>.tm:first-child{width:100%!important;max-width:320px!important;margin-inline:auto}}
+
+/* ===== QA pass Dec 14 ===== */
+/* About service rows: no zoom on the photos (match staging) */
+html body main .ab-rows .ab-img img{transform:none!important}
+/* Headings: balance lines so no word sits alone */
+html body main :is(h1,h2,.ph-title){text-wrap:balance!important}
+/* Small labels never under 13.5px on phones */
+@media (max-width:760px){html body .zh-eye,html body .ph-eyebrow,html body .intro-h1{font-size:.85rem!important;letter-spacing:.16em!important}}
+/* Bigger tap targets on phones and tablets */
+@media (max-width:1024px){
+  html body .foot-grid ul{gap:0!important}
+  html body .foot-grid ul a{display:inline-block;padding:11px 0}
+  html body .foot-grid>div:last-child ul{gap:0 24px!important}
+  html body main .ph-crumb{display:inline-block;padding:10px 0 6px}
+}
+/* Same section title size on every page */
+@media (min-width:761px){html body main :is(.wrap>div,.cform,.band .wrap,.pair-copy)>h2.h-sec:not(.q1):not(.q2):not(.q3){font-size:clamp(1.6rem,2.6vw,2.35rem)!important;line-height:1.18!important}}
+html body main .pair-copy>h2.h-sec:not(.q1):not(.q2)+p{margin-top:30px!important}
+/* Project description body text on the same 18px as the rest of the site */
+html body main .pj-desc p{font-size:1.125rem}
+/* Hero intro copy centered under centered page titles */
+html body main .page-hero .is-reading>p,html body main .page-hero .wrap.is-reading>p{text-align:center!important}
+/* Portfolio piece titles smaller so they sit on fewer lines */
+html body main .pc-title{font-size:1.05rem!important;line-height:1.3}
+html body main .pc-title .ph-loc{font-size:.68rem}
+html body main h1.ph-title.pj-title{font-size:clamp(1.75rem,3vw,2.6rem)!important}
+@media (max-width:1024px){html body .foot-grid ul a{padding:8px 0!important}}

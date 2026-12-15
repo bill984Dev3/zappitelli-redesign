@@ -221,7 +221,7 @@
     document.querySelectorAll('main p').forEach((p) => {
       if (p.closest(SKIP) || p.classList.contains('lede')) return;
       const lh = parseFloat(getComputedStyle(p).lineHeight) || 28;
-      const hd = p.parentElement.querySelector(':scope>h2,:scope>h3');
+      const hd = p.parentElement.querySelector(':scope>h1,:scope>h2,:scope>h3');
       if (hd && getComputedStyle(hd).textAlign === 'center') return;
       if (p.getBoundingClientRect().height / lh >= 3.5) p.parentElement.classList.add('is-reading');
     });
