@@ -1192,10 +1192,10 @@ html body main .ab-team .tm-img img{object-position:center}
 /* space between a community image and its text */
 html body main .zh-narrow>img{display:block;margin-bottom:clamp(24px,3vw,36px)}
 /* family photo heroes: whole heads visible on the first screen, no parallax shift */
-@media (min-width:761px){html body main .page-hero .ph-media.keep-top.fam{aspect-ratio:16/9;height:min(calc(100svh - 330px),74vh);width:auto;max-width:100%;margin-inline:auto}
-html body main .page-hero .ph-media.keep-top.fam img{top:0;height:112%;object-fit:cover;object-position:center top}
-html body main section.page-hero.has-fam{padding-top:22px!important}
-html body main section.page-hero.has-fam .ph-media.fam{margin-top:14px!important}}
+@media (min-width:761px){html body main .page-hero .ph-media.keep-top.fam{aspect-ratio:16/9;height:auto;max-height:none;width:min(1445px,calc(100% - 2*max(5vw,16px)));margin-inline:auto}
+html body main .page-hero .ph-media.keep-top.fam img{top:0;height:110%;object-fit:cover;object-position:center 8%}
+html body main section.page-hero.has-fam{padding-top:56px!important}
+html body main section.page-hero.has-fam .ph-media.fam{margin-top:24px!important}}
 
 /* ===== Breathing room like the old site: bigger centered section titles, a short rule under them, centered copy ===== */
 :root{--sec:clamp(80px,10vw,144px)}
@@ -1324,7 +1324,7 @@ html body main section.intro .intro-body>p:first-child{margin-top:28px}
   html body main .pair-row>.pair-img{order:2}
   html body main .pair-row.is-rev>.pair-img{order:0}
   html body main .pair-img{margin:0}
-  html body main .pair-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(clamp(40px,4vw,64px) + 36px) clamp(4px,1.5vw,24px) clamp(40px,4vw,64px)}
+  html body main .pair-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(clamp(40px,4vw,64px) + 60px) clamp(4px,1.5vw,24px) clamp(40px,4vw,64px)}
   html body main .pair-copy>h2.h-sec{text-align:center;margin:0 0 18px}
   html body main .pair-copy>p{text-align:center!important;margin:0 0 28px;max-width:56ch}
   html body main .pair-copy>.btn{margin:0}

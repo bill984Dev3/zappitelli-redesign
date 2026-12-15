@@ -348,6 +348,7 @@ document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loa
 (() => {
   window.zhFitTitle = () => {
     document.querySelectorAll('main .ph-title').forEach((h) => {
+      if (h.closest('.contact-top')) return;
       h.style.removeProperty('font-size'); h.classList.remove('is-fit');
       if (window.innerWidth < 761) return;
       h.classList.add('is-fit');
