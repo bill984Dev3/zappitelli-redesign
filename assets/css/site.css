@@ -1191,3 +1191,16 @@ html body main .ab-team .tm-img img{object-position:center}
 
 /* space between a community image and its text */
 html body main .zh-narrow>img{display:block;margin-bottom:clamp(24px,3vw,36px)}
+/* family photo heroes: whole heads visible on the first screen, no parallax shift */
+@media (min-width:761px){html body main .page-hero .ph-media.keep-top.fam{aspect-ratio:21/9;height:auto;max-height:none;width:min(100%,calc((100svh - 380px) * 2.7));margin-inline:auto}
+html body main .page-hero .ph-media.keep-top.fam img{top:0;height:100%;object-fit:cover;object-position:center 18%;transform:none!important}
+html body main section.page-hero.has-fam{padding-top:44px!important}
+html body main section.page-hero.has-fam .ph-media.fam{margin-top:28px!important}}
+
+/* ===== Breathing room like the old site: bigger centered section titles, a short rule under them, centered copy ===== */
+:root{--sec:clamp(80px,10vw,144px)}
+@media (min-width:761px){html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,.pair-copy,section.wrap)>h2:not(.q1):not(.q2):not(.q3){font-size:clamp(1.6rem,2.6vw,2.35rem)!important;line-height:1.18!important}}
+html body main h2{text-wrap:balance}
+html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,section.wrap)>h2:not(.q1):not(.q2):not(.q3):has(+p)::after{content:"";display:block;width:60px;height:1px;background:currentColor;opacity:.45;margin:26px auto 0}
+html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,section.wrap)>h2:not(.q1):not(.q2):not(.q3)+p{margin-top:30px!important}
+html body main :is(.zh-narrow,.zh-in,.zh-block,.closing):has(>h2)>p{text-align:center!important;line-height:1.8;max-width:64ch;margin-inline:auto}
