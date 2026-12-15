@@ -4,7 +4,22 @@
   "redirects": [
     {
       "source": "/company/",
-      "destination": "/company/about-us/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/company/about-us/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/company/press-awards/",
+      "destination": "/press-awards/",
+      "permanent": true
+    },
+    {
+      "source": "/company/testimonials/",
+      "destination": "/testimonials/",
       "permanent": true
     },
     {
