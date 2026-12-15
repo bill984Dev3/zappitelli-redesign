@@ -1351,7 +1351,7 @@ html body .site-foot .foot-credit a{color:inherit;text-decoration:underline;text
 /* GoHighLevel contact form embed */
 html body main .cform-ghl iframe{min-height:760px;display:block;background:transparent}
 /* Thank you page */
-html body main .ty-hero{min-height:52vh}
+html body main .ty-hero{min-height:calc(100svh - 190px);display:flex;align-items:center;justify-content:center;padding-top:0!important;padding-bottom:0!important}
 html body main .ty-hero .ty-close{margin-top:10px}
 html body main .ty-sign{margin:26px auto 0;font-family:var(--serif);font-weight:800;text-transform:uppercase;letter-spacing:.08em;text-align:center}
 html body main .ty-actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
