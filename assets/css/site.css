@@ -1325,7 +1325,13 @@ html body main section.intro .intro-body>p:first-child{margin-top:28px}
   html body main .pair-row.is-rev>.pair-img{order:0}
   html body main .pair-img{margin:0}
   html body main .pair-copy{display:flex;flex-direction:column;align-items:center;padding:0 clamp(4px,1.5vw,24px)}
-  html body main .pair-copy>h2.h-sec{text-align:center;margin:34px 0 22px}
-  html body main .pair-copy>p{text-align:left!important;margin:0 0 28px;max-width:56ch}
+  html body main .pair-copy>h2.h-sec{text-align:center;margin:34px 0 18px}
+  html body main .pair-copy>p{text-align:center!important;margin:0 0 28px;max-width:56ch}
   html body main .pair-copy>.btn{margin:0}
 }
+
+/* Card rule: in text+image cards (home pair rows, about service rows) the title sits close to its copy: small divider gap, tight paragraph gap */
+html body main :is(.pair-copy,.ab-svc>div)>h2::after,html body main :is(.pair-copy,.ab-svc>div)>h2:has(+p)::after{margin:14px auto 0!important}
+html body main .pair-copy>h2.h-sec::after{margin-left:0!important;margin-right:auto!important}
+@media (min-width:821px){html body main .pair-copy>h2.h-sec::after{margin-inline:auto!important}}
+html body main :is(.pair-copy,.ab-svc>div)>h2+p{margin-top:0!important}
