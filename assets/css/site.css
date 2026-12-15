@@ -1325,7 +1325,7 @@ html body main section.intro .intro-body>p:first-child{margin-top:28px}
   html body main .pair-row.is-rev>.pair-img{order:0}
   html body main .pair-img{margin:0}
   html body main .pair-copy{display:flex;flex-direction:column;align-items:center;padding:0 clamp(4px,1.5vw,24px)}
-  html body main .pair-copy>h2.h-sec{text-align:center;margin:0 0 22px}
+  html body main .pair-copy>h2.h-sec{text-align:center;margin:34px 0 22px}
   html body main .pair-copy>p{text-align:left!important;margin:0 0 28px;max-width:56ch}
   html body main .pair-copy>.btn{margin:0}
 }
