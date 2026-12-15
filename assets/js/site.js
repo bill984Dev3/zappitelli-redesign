@@ -344,3 +344,19 @@ document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loa
   });
   window.zhVideo();
 })();
+// Page titles (h1) on one line on tablets and desktops: shrink the type only as much as needed
+(() => {
+  window.zhFitTitle = () => {
+    document.querySelectorAll('main .ph-title').forEach((h) => {
+      h.style.removeProperty('font-size'); h.classList.remove('is-fit');
+      if (window.innerWidth < 761) return;
+      h.classList.add('is-fit');
+      const box = h.parentElement.clientWidth - 8;
+      let fs = parseFloat(getComputedStyle(h).fontSize);
+      while (h.getBoundingClientRect().width > box && fs > 22) { fs -= 1; h.style.setProperty('font-size', fs + 'px', 'important'); }
+    });
+  };
+  window.zhFitTitle();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(window.zhFitTitle);
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(window.zhFitTitle, 150); });
+})();
