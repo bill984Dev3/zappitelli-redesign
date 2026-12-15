@@ -384,7 +384,7 @@ main p{margin-inline:auto;max-width:64ch}
 .site-foot a{color:var(--ink);text-decoration:none}
 .site-foot a:hover{color:var(--moss)}
 .foot-grid{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;color:var(--slate-2)}
-.foot-logo{height:44px;width:auto;margin-bottom:20px}
+.foot-logo{height:64px;width:auto;margin-bottom:22px}
 .foot-h{font-family:var(--serif);font-style:italic;color:var(--moss);font-size:1.1rem;margin-bottom:12px}
 .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot-grid p{margin:0 0 8px}
