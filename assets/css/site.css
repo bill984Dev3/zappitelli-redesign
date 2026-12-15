@@ -1191,11 +1191,9 @@ html body main .ab-team .tm-img img{object-position:center}
 
 /* space between a community image and its text */
 html body main .zh-narrow>img{display:block;margin-bottom:clamp(24px,3vw,36px)}
-/* family photo heroes: whole heads visible on the first screen, no parallax shift */
-@media (min-width:761px){html body main .page-hero .ph-media.keep-top.fam{aspect-ratio:16/9;height:auto;max-height:none;width:min(1445px,calc(100% - 2*max(5vw,16px)));margin-inline:auto}
-html body main .page-hero .ph-media.keep-top.fam img{top:0;height:110%;object-fit:cover;object-position:center 8%}
-html body main section.page-hero.has-fam{padding-top:56px!important}
-html body main section.page-hero.has-fam .ph-media.fam{margin-top:24px!important}}
+/* family photo hero: full width like the other service pages, anchored to the top of the photo so faces lead */
+@media (min-width:761px){html body main .page-hero .ph-media.keep-top.fam{aspect-ratio:16/8;height:auto;max-height:none;width:100%;margin:0}
+html body main .page-hero .ph-media.keep-top.fam img{top:0;height:118%;object-fit:cover;object-position:center top}}
 
 /* ===== Breathing room like the old site: bigger centered section titles, a short rule under them, centered copy ===== */
 :root{--sec:clamp(80px,10vw,144px)}
@@ -1239,7 +1237,7 @@ html body main :is(h1,h2,.ph-title){text-wrap:balance!important}
 }
 /* Same section title size on every page */
 @media (min-width:761px){html body main :is(.wrap>div,.cform,.band .wrap,.pair-copy)>h2.h-sec:not(.q1):not(.q2):not(.q3){font-size:clamp(1.6rem,2.6vw,2.35rem)!important;line-height:1.18!important}}
-html body main .pair-copy>h2.h-sec:not(.q1):not(.q2)+p{margin-top:30px!important}
+
 /* Project description body text on the same 18px as the rest of the site */
 html body main .pj-desc p{font-size:1.125rem}
 /* Hero intro copy centered under centered page titles */
