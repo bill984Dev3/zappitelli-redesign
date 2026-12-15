@@ -1356,3 +1356,7 @@ html body main .ty-hero .ty-close{margin-top:10px}
 html body main .ty-sign{margin:26px auto 0;font-family:var(--serif);font-weight:800;text-transform:uppercase;letter-spacing:.08em;text-align:center}
 html body main .ty-actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 @media (max-width:760px){html body main .ty-sign,html body main .ty-hero .ph-lede{text-align:left!important}html body main .ty-actions{justify-content:flex-start}}
+/* hero tagline is a styled p now: span the full hero so it centers exactly */
+html body main .hero p.hero-tag{max-width:none!important;width:100%!important;left:0!important;right:0!important;margin:0!important;padding-inline:16px}
+html body .site-foot .foot-sitemap{margin:6px 0 0;font-size:.78rem;opacity:.7}
+html body .site-foot .foot-sitemap a{color:inherit;text-decoration:underline;text-underline-offset:2px}
