@@ -1416,3 +1416,6 @@ html body main .pa-row .pa-txt h3{color:#fff}
 html body main .pa-row .pa-txt p{color:rgba(255,255,255,.92)}
 html body main .pa-row .btn{background:var(--ink);color:#fff!important;border-color:rgba(255,255,255,.55)}
 html body main .pa-row .btn:hover{background:#000;color:#fff!important;border-color:#000}
+
+/* About page, phones: the word About reads smaller above the name */
+@media (max-width:760px){html body main .ph-title .ph-kicker{font-size:.58em;letter-spacing:.08em}}
