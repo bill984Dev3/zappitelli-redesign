@@ -1338,7 +1338,7 @@ html body main :is(.pair-copy,.ab-svc>div)>h2+p{margin-top:0!important}
 /* Contact title: two clean lines at every size */
 html body main .contact-top .ph-title{max-width:none!important}
 html body main .contact-top .ph-title br+ *,html body main .contact-top .ph-title{text-wrap:balance}
-@media (max-width:760px){html body main .contact-top .ph-title br{display:none}}
+@media (max-width:760px){html body main .contact-top .ph-title{font-size:clamp(1.8rem,7.6vw,2.3rem)!important;line-height:1.12!important}}
 /* very narrow phones: quote grids never exceed the screen */
 @media (max-width:380px){html body main .zh-quotes{grid-template-columns:1fr}html body main .zh-quote{max-width:100%}}
 
@@ -1389,3 +1389,6 @@ html body main>section.wrap.feed.feed.feed.feed::after,html body main>section.wr
 html body main>section.wrap.pair.pair.pair.pair::after,html body main>section.wrap.pf-main.pf-main.pf-main.pf-main::after,html body main>section.wrap.team.team.team.team::after{opacity:.08!important}
 /* Homes pages: phone intro text matches the portfolio intro size */
 @media (max-width:760px){html body main .zh-page-hero .ph-lede,html body main .page-hero .ph-lede{font-size:1.1rem!important;line-height:1.55!important}}
+
+/* Available homes: empty state sits centered in its section so it reads as intentional */
+html body main section.cm-empty{display:flex;flex-direction:column;justify-content:center;min-height:clamp(260px,36svh,420px);padding-top:clamp(48px,6vw,88px)!important;padding-bottom:clamp(48px,6vw,88px)!important}
