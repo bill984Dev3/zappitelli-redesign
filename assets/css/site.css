@@ -1338,7 +1338,7 @@ html body main :is(.pair-copy,.ab-svc>div)>h2+p{margin-top:0!important}
 /* Contact title: two clean lines at every size */
 html body main .contact-top .ph-title{max-width:none!important}
 html body main .contact-top .ph-title br+ *,html body main .contact-top .ph-title{text-wrap:balance}
-@media (max-width:760px){html body main .contact-top .ph-title{font-size:clamp(1.5rem,7.2vw,2.3rem)!important;line-height:1.12!important}}
+@media (max-width:760px){html body main .contact-top .ph-title{font-size:clamp(1.4rem,6.4vw,2rem)!important;line-height:1.14!important}}
 /* very narrow phones: quote grids never exceed the screen */
 @media (max-width:380px){html body main .zh-quotes{grid-template-columns:1fr}html body main .zh-quote{max-width:100%}}
 
@@ -1421,3 +1421,13 @@ html body main .pa-row .btn:hover{background:#000;color:#fff!important;border-co
 @media (max-width:760px){html body main .ph-title .ph-kicker{font-size:.58em;letter-spacing:.08em;display:block;margin-bottom:12px}html body main .ph-title.ph-sm .ph-br{display:none}}
 /* Press page, phones: commitment heading fits two lines */
 @media (max-width:760px){html body main .pa-commit-txt h2.h-sec:not(.q1):not(.q2):not(.q3){font-size:clamp(1.2rem,5.5vw,1.45rem)!important;line-height:1.25!important}}
+
+/* Contact lede: phone-only break after dream home and space before the second sentence */
+.m-br{display:none}
+@media (max-width:760px){
+.m-br{display:inline}
+html body main .contact-top .ph-lede .lede-b{display:block;margin-top:12px}
+}
+
+/* Contact map heading: two lines on phones */
+@media (max-width:760px){html body main .map h2.h-sec:not(.q1):not(.q2):not(.q3){font-size:clamp(1.1rem,5vw,1.3rem)!important;line-height:1.25!important}}
