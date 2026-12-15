@@ -1191,15 +1191,9 @@ html body main .ab-team .tm-img img{object-position:center}
 
 /* space between a community image and its text */
 html body main .zh-narrow>img{display:block;margin-bottom:clamp(24px,3vw,36px)}
-/* family photo hero: staging-style banner, title over the photo, whole family in frame above the fold */
-@media (min-width:761px){
-html body main section.page-hero.zh-page-hero:has(.ph-media.fam){position:relative;isolation:isolate;min-height:min(calc(100svh - 96px),880px);padding-top:84px!important;padding-bottom:0}
-html body main section.page-hero.zh-page-hero:has(.ph-media.fam)>.wrap{position:relative;z-index:2}
-html body main .page-hero .ph-media.keep-top.fam{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;max-height:none!important;margin:0!important;z-index:0}
-html body main .page-hero .ph-media.keep-top.fam img{top:0;height:107%;object-fit:cover;object-position:center 32%}
-html body main .page-hero .ph-media.keep-top.fam::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,246,243,.96) 0,rgba(247,246,243,.82) 120px,rgba(247,246,243,0) 38%);pointer-events:none}
-}
-@media (max-width:760px){html body main .page-hero .ph-media.keep-top.fam{aspect-ratio:4/3}}
+/* family photo: identical hero to the other service pages, crop centered on the faces */
+html body main .page-hero .ph-media img[src*="Everyone-1"]{object-position:center top}
+
 
 /* ===== Breathing room like the old site: bigger centered section titles, a short rule under them, centered copy ===== */
 :root{--sec:clamp(80px,10vw,144px)}
