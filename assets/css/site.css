@@ -1281,7 +1281,7 @@ html body main .pa-acc-intro{text-align:left!important;max-width:none;margin:0 0
 html body main .pa-list{list-style:none;margin:0;padding:0;display:grid;gap:32px}
 html body main .pa-row{display:grid;grid-template-columns:33% 1fr;align-items:center;background:#3D474C;padding:16px}
 html body main .pa-logo{display:flex;justify-content:center;align-items:center}
-html body main .pa-logo img{width:auto;height:112px;max-width:72%;object-fit:contain}
+html body main .pa-logo img{width:auto;height:170px;max-width:86%;object-fit:contain}
 html body main .pa-txt{padding:12px 16px 12px 0}
 html body main .pa-txt h3{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.15rem,1.6vw,1.45rem)!important;margin:0 0 10px;text-align:left}
 html body main .pa-txt p{margin:0;text-align:left!important;max-width:none;font-size:1rem;line-height:1.7}
@@ -1415,7 +1415,7 @@ main h2.h-snug{font-size:clamp(1.3rem,5.8vw,1.6rem)!important}
 /* Award cards: dark slate with white text */
 html body main .pa-row .pa-txt h3{color:#fff}
 html body main .pa-row .pa-txt p{color:rgba(255,255,255,.92)}
-html body main .pa-row .btn{background:var(--ink);color:#fff!important;border-color:rgba(255,255,255,.55)}
+html body main .pa-row .btn{background:#fff;color:#111!important;border-color:#fff}
 html body main .pa-row .btn:hover{background:#000;color:#fff!important;border-color:#000}
 
 /* About page, phones: the word About reads smaller above the name */
@@ -1447,4 +1447,4 @@ html body main .map h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.52!importa
 .amp-m{display:none}
 @media (max-width:760px){.amp-m{display:inline}.and-d{display:none}}
 /* 2025 BPLA badge has extra whitespace inside; render it a bit larger to match */
-html body main .pa-logo img[src*="BPLA-Circle-No-Background"]{height:136px}
+html body main .pa-logo img[src*="BPLA-Circle-No-Background"]{height:205px}
