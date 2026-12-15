@@ -1191,8 +1191,10 @@ html body main .ab-team .tm-img img{object-position:center}
 
 /* space between a community image and its text */
 html body main .zh-narrow>img{display:block;margin-bottom:clamp(24px,3vw,36px)}
-/* family photo: identical hero to the other service pages, crop centered on the faces */
-html body main .page-hero .ph-media img[src*="Everyone-1"]{object-position:center top}
+/* family photo: same hero size as the other service pages, but the photo starts at its top so no heads are cut, then drifts on scroll */
+html body main .page-hero .ph-media.keep-top.fam{height:clamp(380px,74vh,800px);aspect-ratio:auto}
+html body main .page-hero .ph-media.keep-top.fam img{top:0;height:124%;object-position:center top}
+@media (max-width:760px){html body main .page-hero .ph-media.keep-top.fam{height:auto;aspect-ratio:4/3}}
 
 
 /* ===== Breathing room like the old site: bigger centered section titles, a short rule under them, centered copy ===== */
