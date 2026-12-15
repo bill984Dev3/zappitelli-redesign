@@ -1442,3 +1442,7 @@ html body main .contact-top .ph-title{line-height:1.46!important}
 html body main .pa-commit-txt h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.52!important}
 html body main .map h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.52!important}
 }
+
+/* Custom homes page: Builders & / Designers on phones, spelled out on desktop */
+.amp-m{display:none}
+@media (max-width:760px){.amp-m{display:inline}.and-d{display:none}}
