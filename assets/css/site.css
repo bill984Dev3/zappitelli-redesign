@@ -638,7 +638,7 @@ main h3,.zh h3,.ab-svc h3,.st h2,.aw-row h3,.zh-steps h3,.zh-faq summary h3,.zh-
 .h-sec,main h2:not(.zh-areas h2){font-size:clamp(1.75rem,2.6vw,2.3rem)!important}
 .cm-name{font-size:clamp(1.8rem,2.8vw,2.4rem)!important}
 .pn-t{font-size:clamp(1.5rem,2.2vw,1.9rem)!important}
-main h2.hero-tag{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.03em!important}
+main .hero-tag{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.03em!important}
 /* menu titles in the page title (h1) font */
 .menu>a:not(.nav-cta),.dd-btn{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.06em!important;font-size:.98rem!important}
 /* section headings (h2) in the menu font: heavy Bodoni caps, open spacing, moderate size */
@@ -665,7 +665,7 @@ main p a,main li a,.link,.zh-svc a,.zh-more{color:var(--ink)}
 main .steps .st .st-body h2,main .zh-steps>div h3{
   font-family:var(--read)!important;font-weight:650!important;text-transform:none!important;letter-spacing:-.005em!important;
   font-size:clamp(1.3rem,1.7vw,1.5rem)!important;line-height:1.25!important;font-variation-settings:normal}
-main .hero h2.hero-tag.hero-tag{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.04em!important;
+main .hero .hero-tag.hero-tag{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.04em!important;
   font-size:clamp(1rem,2.6vw,1.6rem)!important;line-height:1.2!important;font-optical-sizing:none;font-variation-settings:"opsz" 11;color:#fff}
 
 /* ===== Awards: full width, bigger badges ===== */
@@ -820,7 +820,7 @@ main .zh-steps .zh-num{margin:-55px auto 20px}
 @media (max-width:420px){.hero .hero-btns .btn{min-width:0;padding-inline:18px}}
 /* Phones: compact scroll cue so it never covers hero text */
 @media (max-width:620px){.scroll-cue .sc-label,.scroll-cue .sc-line{display:none!important}.scroll-cue,.scroll-cue.on-photo{padding:12px 10px!important;bottom:16px!important;right:12px!important}.scroll-cue .sc-arrow{margin-top:0}}
-@media (max-width:420px){main .hero h2.hero-tag.hero-tag{font-size:.9rem!important;letter-spacing:.03em!important;padding-inline:16px}}
+@media (max-width:420px){main .hero .hero-tag.hero-tag{font-size:.9rem!important;letter-spacing:.03em!important;padding-inline:16px}}
 /* Step blocks inside service copy get the same medallion cards */
 main .zh-split>div.zh-steps-wide{max-width:calc(1200px + 2*var(--gut));display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:72px 32px;margin-top:84px;margin-bottom:0}
 main .zh-steps>.zh-stepcard{background:#fff;border:1px solid var(--line);padding:0 24px 30px;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -949,7 +949,7 @@ main .page-hero .is-reading>p,main .page-hero .wrap.is-reading>p{text-align:left
   .hero-copy{padding:30px max(var(--gut),20px) 8px!important;gap:22px!important;background:var(--ink)}
   .hero-copy.hero-card{background:var(--ink)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   .hero-logo-img{width:min(240px,62vw)!important}
-  main .hero h2.hero-tag.hero-tag{position:static!important;transform:none!important;margin:0!important;padding:18px 16px 34px!important;background:var(--ink);text-align:center}
+  main .hero .hero-tag.hero-tag{position:static!important;transform:none!important;margin:0!important;padding:18px 16px 34px!important;background:var(--ink);text-align:center}
   body.is-home .site-head:not(.is-solid){background:var(--ink)!important}
 }
 /* ===== Phones: awards carousel keeps all three awards inside the screen ===== */
@@ -1023,7 +1023,7 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
 @media (max-width:760px){main .tq,main .ts-slide blockquote{background-position:0 3px!important}}
 /* Phones: Our Info block keeps the page gutter */
 @media (max-width:760px){main .cinfo{padding-left:max(var(--gut),20px)!important;padding-right:max(var(--gut),20px)!important;box-sizing:border-box;width:100%}}
-@media (max-width:380px){main .hero h2.hero-tag.hero-tag{font-size:.8rem!important;padding-left:20px!important;padding-right:20px!important}}
+@media (max-width:380px){main .hero .hero-tag.hero-tag{font-size:.8rem!important;padding-left:20px!important;padding-right:20px!important}}
 /* Read more (phones only): short intro so the homes show sooner */
 .rm-btn{display:none}
 @media (max-width:760px){
@@ -1074,7 +1074,7 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
 }
 /* Phones: Bodoni hairlines get very thin at small sizes; thicken them and size section headings up */
 @media (max-width:760px){
-  .ph-title,.h-sec,main h2:not(.zh-areas h2),.cm-name,main .hero h2.hero-tag.hero-tag,.menu>a:not(.nav-cta),.menu .dd-btn,.zh-num,.st-num{
+  .ph-title,.h-sec,main h2:not(.zh-areas h2),.cm-name,main .hero .hero-tag.hero-tag,.menu>a:not(.nav-cta),.menu .dd-btn,.zh-num,.st-num{
     -webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
   main h2.h-sec,main .zh-sec h2,main section>h2,main .wrap>h2,main h2:not(.zh-areas h2):not(.hero-tag){font-size:1.5rem!important;line-height:1.18!important;letter-spacing:.04em!important}
   .ph-title{-webkit-text-stroke:.6px currentColor}
@@ -1086,7 +1086,7 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
 }
 @media (max-width:760px){
   main h2,main .h-sec,main .cm-name{-webkit-text-stroke:.65px currentColor!important}
-  main .hero h2.hero-tag{-webkit-text-stroke:.4px currentColor!important}
+  main .hero .hero-tag{-webkit-text-stroke:.4px currentColor!important}
   main .zh-stepcard h2,main .st h2,main .zh-areas h2{-webkit-text-stroke:0!important}
 }
 
@@ -1127,15 +1127,15 @@ main .cm-group{padding-top:clamp(48px,6vw,88px);padding-bottom:0;text-align:cent
 main .cm-group+.cm,main .cm-group+.cm-empty{padding-top:24px}
 main .cm-group-h{margin:0}
 main .cm-empty p{text-align:center;font:500 1.15rem var(--read);color:var(--muted);margin:0;padding:18px 0 8px}
-main h3.cm-name{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(1.3rem,2vw,1.7rem)!important;font-variation-settings:"opsz" 11}
-@media (max-width:760px){main .cm-group,main .cm-empty p{text-align:left!important}main h3.cm-name{-webkit-text-stroke:.6px currentColor}}
+main :is(h2,h3).cm-name{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(1.3rem,2vw,1.7rem)!important;font-variation-settings:"opsz" 11}
+@media (max-width:760px){main .cm-group,main .cm-empty p{text-align:left!important}main :is(h2,h3).cm-name{-webkit-text-stroke:.6px currentColor}}
 main section.cm-group{padding-bottom:0!important;padding-top:clamp(56px,7vw,96px)!important}
 main section.cm-group+section::before{display:none!important}
 main section.cm-group+section{padding-top:28px!important}
 main section.cm-empty{padding-bottom:clamp(24px,3vw,40px)!important}
 main h2.cm-group-h{font-size:clamp(1.9rem,3.2vw,2.7rem)!important;line-height:1.1!important}
-main h3.cm-name{font-size:clamp(1.15rem,1.6vw,1.4rem)!important}
-@media (max-width:760px){main h2.cm-group-h{font-size:1.85rem!important}main h3.cm-name{font-size:1.25rem!important}}
+main :is(h2,h3).cm-name{font-size:clamp(1.15rem,1.6vw,1.4rem)!important}
+@media (max-width:760px){main h2.cm-group-h{font-size:1.85rem!important}main :is(h2,h3).cm-name{font-size:1.25rem!important}}
 html body main section.cm-group h2.h-sec.cm-group-h{font-size:clamp(1.9rem,3.2vw,2.7rem)!important;line-height:1.1!important;margin-bottom:6px!important}
 @media (max-width:760px){html body main section.cm-group h2.h-sec.cm-group-h{font-size:1.85rem!important}}
 /* Available Homes: empty state with next steps */
@@ -1305,9 +1305,9 @@ html body main .pa-txt h3,html body main .pa-story h3{text-transform:uppercase!i
 /* ===== One consistent letter-spacing scale for every Bodoni title (big type a touch tighter, small type a touch wider) ===== */
 html body main .ph-title,html body .zh .zh-page-hero .ph-title{letter-spacing:.025em!important}
 html body .h-sec,html body main h2:not(.zh-areas h2):not(.hero-tag){letter-spacing:.035em!important}
-html body main h3.cm-name,html body .pc-title{letter-spacing:.045em!important}
+html body main :is(h2,h3).cm-name,html body .pc-title{letter-spacing:.045em!important}
 html body main .pa-txt h3,html body main .pa-story h3{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.045em!important;line-height:1.3!important;font-variation-settings:"opsz" 11!important}
-html body main .hero h2.hero-tag.hero-tag{letter-spacing:.035em!important}
+html body main .hero .hero-tag.hero-tag{letter-spacing:.035em!important}
 @media (max-width:760px){html body .h-sec,html body main h2:not(.zh-areas h2):not(.hero-tag){letter-spacing:.035em!important}}
 /* Home intro: the award line is the section title, the rest reads as the paragraph */
 html body main h1.intro-title{font-family:var(--serif)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.035em!important;line-height:1.18!important;font-size:clamp(1.6rem,2.6vw,2.35rem)!important;color:var(--ink);display:block;margin:0 auto}
