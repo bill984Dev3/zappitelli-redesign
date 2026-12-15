@@ -1392,11 +1392,10 @@ html body main>section.wrap.pair.pair.pair.pair::after,html body main>section.wr
 
 /* Available homes: empty state sits centered in its section so it reads as intentional */
 html body main section.cm-empty{display:flex;flex-direction:column;justify-content:center;min-height:clamp(260px,36svh,420px);padding-top:clamp(48px,6vw,88px)!important;padding-bottom:clamp(48px,6vw,88px)!important}
-/* Phones: trim the empty canvas the GHL form reports below its last field */
-@media (max-width:760px){
+/* Trim the empty canvas the GHL form reports below its last field */
 .cform-ghl{overflow:hidden}
-.cform-ghl iframe{margin-bottom:-240px}
-}
+@media (max-width:760px){.cform-ghl iframe{margin-bottom:-240px}}
+@media (min-width:761px){.cform-ghl iframe{margin-bottom:-140px}}
 /* Phones and tablets: balance heading lines so no title strands one or two words; desktop unchanged */
 @media (max-width:1024px){
 main h1,main h2,main h3{text-wrap:balance}
