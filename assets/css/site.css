@@ -1379,3 +1379,11 @@ html body main .sa-card .zh-towns li:has(>a){border-color:var(--ink);background:
 html body main .sa-card .zh-towns li:has(>a):hover{background:var(--ink)}
 html body main .sa-card .zh-towns li:has(>a):hover a{color:#fff}
 @media (max-width:860px){html body main .zh-areas{grid-template-columns:1fr}}
+
+/* sketch backdrops dialed down site wide */
+html body .intro::after,html body .ab-services::after,html body .zh-light::after,html body main section.bg-house.bg-house.bg-house::after{opacity:.08!important}
+html body main section.bg-kitchen.bg-kitchen.bg-kitchen::after{opacity:.06!important}
+html body section.contact.form-first::after,html body main section.wrap:has(>.steps)::after,html body main .pf-close::after{opacity:.08!important}
+html body main .feed::after,html body main .pj-info::after,html body main .page-hero+.cm::after,html body main .press-list::after,html body main .loop::after,
+html body main>section.wrap.feed.feed.feed.feed::after,html body main>section.wrap.loop.loop.loop.loop::after{opacity:.08!important}
+html body main>section.wrap.pair.pair.pair.pair::after,html body main>section.wrap.pf-main.pf-main.pf-main.pf-main::after,html body main>section.wrap.team.team.team.team::after{opacity:.08!important}
