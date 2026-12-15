@@ -1070,7 +1070,7 @@ html body main :is(.band,.zh-char,.zh-black) :is(h1,h2,h3,h4,h5) a:not(.btn):not
   .foot-grid a{padding:1px 0!important}
   .foot-grid p{margin:0 0 4px!important}
   .foot-grid .foot-h{font-size:.72rem!important;margin-bottom:8px!important}
-  .foot-logo{width:120px!important;margin-bottom:10px}
+  .foot-logo{width:170px!important;height:auto!important;margin-bottom:14px}
   .foot-tel a{font-size:.98rem!important}
   .foot-legal{margin-top:20px!important;padding-top:14px!important;font-size:.78rem!important}
 }
