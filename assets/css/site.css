@@ -1435,8 +1435,8 @@ html body main .contact-top .ph-lede .lede-b{display:block;margin-top:12px}
 @keyframes kenburnsM{from{transform:scale(1)}to{transform:scale(1.07) translate3d(-1%,-.7%,0)}}
 /* Phones: a touch more vertical air inside multi line headings */
 @media (max-width:760px){
-html body main :is(h1,h2,h3,.ph-title,.h-sec){line-height:1.32!important}
-html body main .contact-top .ph-title{line-height:1.28!important}
-html body main .pa-commit-txt h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.36!important}
-html body main .map h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.36!important}
+html body main :is(h1,h2,h3,.ph-title,.h-sec){line-height:1.42!important}
+html body main .contact-top .ph-title{line-height:1.36!important}
+html body main .pa-commit-txt h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.44!important}
+html body main .map h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.44!important}
 }
