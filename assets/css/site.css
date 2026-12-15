@@ -1341,3 +1341,10 @@ html body main .contact-top .ph-title br+ *,html body main .contact-top .ph-titl
 @media (max-width:760px){html body main .contact-top .ph-title br{display:none}}
 /* very narrow phones: quote grids never exceed the screen */
 @media (max-width:380px){html body main .zh-quotes{grid-template-columns:1fr}html body main .zh-quote{max-width:100%}}
+
+/* Footer base row: copyright left, eNet credit bottom right */
+html body .site-foot .foot-base{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+html body .site-foot .foot-base .foot-legal{margin:0}
+html body .site-foot .foot-credit{margin:0;font-size:.78rem;opacity:.75;text-align:right}
+html body .site-foot .foot-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:760px){html body .site-foot .foot-base{justify-content:flex-start}html body .site-foot .foot-credit{text-align:left}}
