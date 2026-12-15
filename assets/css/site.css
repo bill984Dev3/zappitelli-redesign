@@ -1201,7 +1201,7 @@ html body main .page-hero .ph-media.keep-top.fam img{top:0;height:124%;object-po
 :root{--sec:clamp(80px,10vw,144px)}
 @media (min-width:761px){html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,.pair-copy,section.wrap)>h2:not(.q1):not(.q2):not(.q3){font-size:clamp(1.6rem,2.6vw,2.35rem)!important;line-height:1.18!important}}
 html body main h2{text-wrap:balance}
-html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,section.wrap)>h2:not(.q1):not(.q2):not(.q3):has(+p)::after{content:"";display:block;width:60px;height:1px;background:currentColor;opacity:.45;margin:26px auto 0}
+html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,section.wrap)>h2:not(.q1):not(.q2):not(.q3):has(+p):not(.no-rule)::after{content:"";display:block;width:60px;height:1px;background:currentColor;opacity:.45;margin:26px auto 0}
 html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,section.wrap)>h2:not(.q1):not(.q2):not(.q3)+p{margin-top:30px!important}
 @media (min-width:761px){html body main :is(.zh-narrow,.zh-in,.zh-block,.closing):has(>h2)>p{text-align:center!important;line-height:1.8;max-width:64ch;margin-inline:auto}}
 
@@ -1272,7 +1272,7 @@ html body main .pa-commit-txt h2.h-sec:not(.q1):not(.q2):not(.q3){text-align:lef
 html body main .pa-commit-txt h2::after{display:none!important}
 html body main .pa-commit-txt p{text-align:left!important;max-width:none;margin:0 0 1em}
 html body main .pa-commit-img img{display:block;width:100%;height:auto}
-html body main section.pa-acc{max-width:1000px;padding-top:0!important}
+html body main section.pa-acc{max-width:1000px;padding-top:clamp(32px,4vw,52px)!important}
 html body main .pa-acc>h2.h-sec:not(.q1):not(.q2):not(.q3){text-align:left;font-size:clamp(1.5rem,2.2vw,2rem)!important;margin-bottom:12px}
 html body main .pa-acc>h2::after{display:none!important}
 html body main .pa-acc-intro{text-align:left!important;max-width:none;margin:0 0 32px!important}
@@ -1361,3 +1361,5 @@ html body main .hero p.hero-tag{max-width:none!important;width:100%!important;le
 html body .site-foot .foot-sitemap{margin:6px 0 0;font-size:.78rem;opacity:.7}
 html body .site-foot .foot-sitemap a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .ts-track:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* left aligned section titles never get the centered divider */
