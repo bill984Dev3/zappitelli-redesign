@@ -1448,3 +1448,5 @@ html body main .map h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.52!importa
 @media (max-width:760px){.amp-m{display:inline}.and-d{display:none}}
 /* 2025 BPLA badge has extra whitespace inside; render it a bit larger to match */
 html body main .pa-logo img[src*="BPLA-Circle-No-Background"]{height:205px}
+/* 2026 BPLA logo artwork has no padding of its own; give it air above and below */
+html body main .pa-logo img[src*="BPLA_2026_White"]{height:146px;margin:20px 0}
