@@ -1,0 +1,21 @@
+name: fetch-images
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp
+      - run: python3 gha-fetch.py
+        continue-on-error: true
+      - name: report
+        run: du -sh assets/img/u && find assets/img/u -type f | wc -l && cat fetch-failures.txt
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/img/u fetch-failures.txt
+          git commit -m "Add optimized WebP images from staging media library" || echo "nothing to commit"
+          git push
