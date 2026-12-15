@@ -1389,3 +1389,8 @@ html body main>section.wrap.feed.feed.feed.feed::after,html body main>section.wr
 html body main>section.wrap.pair.pair.pair.pair::after,html body main>section.wrap.pf-main.pf-main.pf-main.pf-main::after,html body main>section.wrap.team.team.team.team::after{opacity:.08!important}
 /* Homes pages: phone intro text matches the portfolio intro size */
 @media (max-width:760px){html body main .zh-page-hero .ph-lede,html body main .page-hero .ph-lede{font-size:1.1rem!important;line-height:1.55!important}}
+/* Phones: headshots at native resolution (no zoom) so they stay sharp; wider framing until full size photos arrive */
+@media (max-width:760px){
+html body main .ab-team .tm-img{aspect-ratio:3/2!important}
+html body main .ab-team .tm-img img{transform:none!important;object-position:center 25%!important}
+}
