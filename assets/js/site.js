@@ -374,3 +374,10 @@ document.querySelectorAll('.aw-list img, .zh-badges img').forEach((i) => { i.loa
     }
   } catch (e) {}
 })();
+
+// TEMP EXPERIMENT: shrink all phone headings 7% (remove to revert)
+if (window.matchMedia('(max-width:760px)').matches) {
+  document.querySelectorAll('main h1, main h2, main h3').forEach(function (el) {
+    el.style.setProperty('font-size', (parseFloat(getComputedStyle(el).fontSize) * 0.93) + 'px', 'important');
+  });
+}
