@@ -945,7 +945,7 @@ main .page-hero .is-reading>p,main .page-hero .wrap.is-reading>p{text-align:left
   .hero-media{position:relative!important;inset:auto!important;width:100%;aspect-ratio:3/2;height:auto!important}
   .hero-media::after{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%)!important}
   .hero-media img{top:0!important;height:100%!important;transform:none!important;object-position:center!important}
-  .hero-slides picture.is-on{animation:none!important}
+  .hero-slides picture.is-on{animation:kenburnsM 9s ease-out both!important}
   .hero-copy{padding:30px max(var(--gut),20px) 8px!important;gap:22px!important;background:var(--ink)}
   .hero-copy.hero-card{background:var(--ink)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   .hero-logo-img{width:min(240px,62vw)!important}
@@ -1431,3 +1431,6 @@ html body main .contact-top .ph-lede .lede-b{display:block;margin-top:12px}
 
 /* Contact map heading: two lines on phones */
 @media (max-width:760px){html body main .map h2.h-sec:not(.q1):not(.q2):not(.q3){font-size:clamp(1.1rem,5vw,1.3rem)!important;line-height:1.25!important}}
+
+/* Phones: gentle Ken Burns on the home hero slideshow */
+@keyframes kenburnsM{from{transform:scale(1)}to{transform:scale(1.07) translate3d(-1%,-.7%,0)}}
