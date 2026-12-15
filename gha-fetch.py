@@ -20,8 +20,14 @@ for i,u in enumerate(man):
             err=str(e);time.sleep(2+a*3)
     if not ok: fail.append(u+' :: '+err); continue
     if isimg:
-        r=subprocess.run(['convert',tmp,'-auto-orient','-resize','1920x1920>','-strip','-quality','78',out],capture_output=True)
-        if r.returncode or not os.path.exists(out): fail.append(u+' :: convert '+r.stderr.decode()[:120]); continue
+        try:
+            from PIL import Image, ImageOps
+            im=ImageOps.exif_transpose(Image.open(tmp))
+            if im.mode in ('P','CMYK'): im=im.convert('RGBA' if 'transparency' in im.info or im.mode=='P' else 'RGB')
+            if im.width>1920: im=im.resize((1920,int(im.height*1920/im.width)),Image.LANCZOS)
+            im.save(out,'WEBP',quality=78,method=5)
+        except Exception as e:
+            fail.append(u+' :: convert '+str(e)[:120]); continue
     else:
         os.replace(tmp,out)
     if i%50==0: print(i,'/',len(man),flush=True)
