@@ -1350,3 +1350,9 @@ html body .site-foot .foot-credit a{color:inherit;text-decoration:underline;text
 @media (max-width:760px){html body .site-foot .foot-base{justify-content:flex-start}html body .site-foot .foot-credit{text-align:left}}
 /* GoHighLevel contact form embed */
 html body main .cform-ghl iframe{min-height:760px;display:block;background:transparent}
+/* Thank you page */
+html body main .ty-hero{min-height:52vh}
+html body main .ty-hero .ty-close{margin-top:10px}
+html body main .ty-sign{margin:26px auto 0;font-family:var(--serif);font-weight:800;text-transform:uppercase;letter-spacing:.08em;text-align:center}
+html body main .ty-actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@media (max-width:760px){html body main .ty-sign,html body main .ty-hero .ph-lede{text-align:left!important}html body main .ty-actions{justify-content:flex-start}}
