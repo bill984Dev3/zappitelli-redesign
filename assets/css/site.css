@@ -1192,10 +1192,10 @@ html body main .ab-team .tm-img img{object-position:center}
 /* space between a community image and its text */
 html body main .zh-narrow>img{display:block;margin-bottom:clamp(24px,3vw,36px)}
 /* family photo heroes: whole heads visible on the first screen, no parallax shift */
-@media (min-width:761px){html body main .page-hero .ph-media.keep-top.fam{aspect-ratio:21/9;height:auto;max-height:none;width:min(100%,calc((100svh - 380px) * 2.7));margin-inline:auto}
-html body main .page-hero .ph-media.keep-top.fam img{top:0;height:120%;object-fit:cover;object-position:center top}
-html body main section.page-hero.has-fam{padding-top:44px!important}
-html body main section.page-hero.has-fam .ph-media.fam{margin-top:28px!important}}
+@media (min-width:761px){html body main .page-hero .ph-media.keep-top.fam{aspect-ratio:16/9;height:min(calc(100svh - 330px),74vh);width:auto;max-width:100%;margin-inline:auto}
+html body main .page-hero .ph-media.keep-top.fam img{top:0;height:112%;object-fit:cover;object-position:center top}
+html body main section.page-hero.has-fam{padding-top:22px!important}
+html body main section.page-hero.has-fam .ph-media.fam{margin-top:14px!important}}
 
 /* ===== Breathing room like the old site: bigger centered section titles, a short rule under them, centered copy ===== */
 :root{--sec:clamp(80px,10vw,144px)}
