@@ -63,6 +63,7 @@
   const s = document.querySelector('[data-slider]');
   if (!s) return;
   const t = s.querySelector('.ts-track');
+  t.setAttribute('tabindex', '0'); t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Client testimonials, scrollable');
   const go = (d) => t.scrollBy({ left: d * t.clientWidth, behavior: 'smooth' });
   s.querySelector('[data-prev]').addEventListener('click', () => go(-1));
   s.querySelector('[data-next]').addEventListener('click', () => go(1));
