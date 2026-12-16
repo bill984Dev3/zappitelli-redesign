@@ -1461,3 +1461,6 @@ html body main :is(.pair-copy,.ab-svc>div)>h2::after,html body main :is(.pair-co
 }
 /* Phone: 2025 BPLA badge artwork has transparent margins; render larger to match the rest */
 @media (max-width:760px){html body main .pa-logo img[src*="BPLA-Circle-No-Background"]{width:58%!important;height:auto!important}}
+/* Phone: Google Reviews heading centered to match the centered widget below it */
+@media (max-width:760px){html body main section.feed>h2.h-sec{text-align:center!important}
+html body main section.feed>h2.h-sec::after{margin-left:auto!important;margin-right:auto!important}}
