@@ -1459,3 +1459,5 @@ html body main .zh-block:has(>ul)>ul{padding-left:22px}
 html body main :is(.zh-narrow,.zh-in,.zh-block,.sec-head,.intro,.closing,section.wrap)>h2:not(.q1):not(.q2):not(.q3):has(+p):not(.no-rule)::after{margin-left:0!important;margin-right:auto!important}
 html body main :is(.pair-copy,.ab-svc>div)>h2::after,html body main :is(.pair-copy,.ab-svc>div)>h2:has(+p)::after{margin-left:0!important;margin-right:auto!important}
 }
+/* Phone: 2025 BPLA badge artwork has transparent margins; render larger to match the rest */
+@media (max-width:760px){html body main .pa-logo img[src*="BPLA-Circle-No-Background"]{width:58%!important;height:auto!important}}
