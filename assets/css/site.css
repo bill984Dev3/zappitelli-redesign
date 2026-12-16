@@ -1468,3 +1468,8 @@ html body main section.feed>h2.h-sec::after{margin-left:auto!important;margin-ri
 html body main .pa-row .pa-txt{text-align:center}}
 /* Development page, phones: hero site plan reads as a duplicate of the Axle Square plan below it */
 @media (max-width:760px){html body main .page-hero .ph-media:has(>img[src*="2026/07/Document"]){display:none!important}}
+/* Service area cards: the title is the link */
+html body main .sa-card>h2 .sa-tl{color:var(--ink);text-decoration:none}
+html body main .sa-card>h2 .sa-tl:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+html body main .sa-card>h2 .sa-arr{font-size:.7em;letter-spacing:0}
+html body main .sa-card>h2{margin-bottom:18px!important}
