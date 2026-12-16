@@ -915,8 +915,8 @@ main :is(h1,h2,h3,h4,h5) a,main :is(h1,h2,h3,h4,h5) a:hover,main .pc-title,main 
 @media (max-width:760px){
   :root{--head:64px}
   /* See the whole photo on phones: natural shape, no crop or zoom */
-  .page-hero .ph-media:not(.para-m),.zh-split>.zh-media,.pc-img,.pair-img,.ab-img,.st-img{height:auto!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important}
-  .page-hero .ph-media:not(.para-m) img,.zh-split>.zh-media img,.pc-img img,.pair-img img,.ab-img img,.st-img img{position:static!important;display:block;width:100%!important;height:auto!important;transform:none!important;object-fit:contain!important;inset:auto!important}
+  .page-hero .ph-media,.zh-split>.zh-media,.pc-img,.pair-img,.ab-img,.st-img{height:auto!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important}
+  .page-hero .ph-media img,.zh-split>.zh-media img,.pc-img img,.pair-img img,.ab-img img,.st-img img{position:static!important;display:block;width:100%!important;height:auto!important;transform:none!important;object-fit:contain!important;inset:auto!important}
   .page-hero .ph-media::after,.zh-split>.zh-media::after{display:none}
   /* Footer: compact two column layout */
   .foot-grid{grid-template-columns:1fr 1fr!important;gap:32px 20px!important}
@@ -1450,12 +1450,6 @@ html body main .map h2.h-sec:not(.q1):not(.q2):not(.q3){line-height:1.52!importa
 html body main .pa-logo img[src*="BPLA-Circle-No-Background"]{height:225px}
 /* 2026 BPLA logo artwork has no padding of its own; give it air above and below */
 html body main .pa-logo img[src*="BPLA_2026_White"]{height:146px;margin:20px 0}
-
-/* Phones: soft parallax window on service page heroes */
-@media (max-width:760px){
-.page-hero .ph-media.para-m{position:relative;overflow:hidden;height:auto!important;aspect-ratio:3/2!important;min-height:0!important;max-height:none!important}
-.page-hero .ph-media.para-m img{position:absolute!important;left:0!important;top:-9%!important;inset:auto!important;width:100%!important;height:118%!important;object-fit:cover!important;will-change:transform}
-}
 
 /* Development: paragraph and bullets read left aligned in one column under the heading */
 html body main .zh-block:has(>ul)>p,html body main .zh-block:has(>ul)>ul{text-align:left!important;max-width:640px!important;margin-left:auto!important;margin-right:auto!important}
