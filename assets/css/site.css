@@ -1467,3 +1467,5 @@ html body main section.feed>h2.h-sec::after{margin-left:auto!important;margin-ri
 /* Phone: Presidents Message button centered with room to breathe */
 @media (max-width:760px){html body main .pa-row .btn{display:inline-flex;margin:26px auto 10px!important}
 html body main .pa-row .pa-txt{text-align:center}}
+/* Development page, phones: hero site plan reads as a duplicate of the Axle Square plan below it */
+@media (max-width:760px){html body main .page-hero .ph-media:has(>img[src*="2026/07/Document"]){display:none!important}}
