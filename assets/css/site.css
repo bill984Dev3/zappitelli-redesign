@@ -1145,7 +1145,7 @@ main .cm-empty .cm-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:cen
 main .cm-next .btn-ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
 main .page-hero.is-text+section.cm{padding-top:24px!important}
 main .page-hero.is-text+section.cm::before{display:none!important}
-@media (max-width:760px){main .cm-empty .cm-next{justify-content:flex-start}}
+@media (max-width:760px){main .cm-empty .cm-next{justify-content:center}}
 main .cm-empty p:first-child{font-size:clamp(1.25rem,1.8vw,1.55rem)!important;color:var(--ink)!important}
 /* Project pages: lead photo starts at the top of the house and fits the first screen */
 @media (min-width:761px){
@@ -1456,3 +1456,6 @@ html body main .pa-logo img[src*="BPLA_2026_White"]{height:146px;margin:20px 0}
 .page-hero .ph-media.para-m{position:relative;overflow:hidden;height:auto!important;aspect-ratio:3/2!important;min-height:0!important;max-height:none!important}
 .page-hero .ph-media.para-m img{position:absolute!important;left:0!important;top:-9%!important;inset:auto!important;width:100%!important;height:118%!important;object-fit:cover!important;will-change:transform}
 }
+
+/* Development: a block whose body runs into a bullet list reads left aligned */
+html body main .zh-block:has(>ul)>p{text-align:left!important;margin-left:0!important;margin-right:0!important;max-width:none!important}
