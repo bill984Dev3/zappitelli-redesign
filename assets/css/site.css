@@ -1369,17 +1369,16 @@ html body .site-foot .foot-sitemap a{color:inherit;text-decoration:underline;tex
 /* ===== Service areas: clean card grid instead of accordions ===== */
 html body main .zh-areas{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
 html body main .sa-card{background:#fff;border:1px solid var(--line);padding:clamp(22px,2.5vw,32px)}
-html body main .zh-areas .sa-card>h2{font-size:1.2rem!important;line-height:1.3!important;text-align:left;margin:0 0 6px;letter-spacing:.05em!important}
+html body main .zh-areas .sa-card>h2{font-size:1.2rem!important;line-height:1.3!important;text-align:left;margin:0 0 8px;letter-spacing:.05em!important}
 html body main .zh-areas .sa-card>h2::after{display:none!important;content:none!important}
-html body main .sa-card .zh-svc{margin:0 0 16px;text-align:left!important}
+html body main .sa-card .zh-svc{margin:0 0 20px;text-align:left!important}
 html body main .sa-card .zh-svc a{font-size:.9rem}
 html body main .sa-card .zh-towns{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start!important}
-html body main .sa-card .zh-towns li{border:1px solid var(--line);padding:5px 12px;font-size:.84rem;color:var(--muted);background:var(--wash)}
-html body main .sa-card .zh-towns li:first-child{margin-left:0}
-html body main .sa-card .zh-towns li a{text-decoration:none;color:var(--ink)}
-html body main .sa-card .zh-towns li:has(>a){border-color:var(--ink);background:#fff}
-html body main .sa-card .zh-towns li:has(>a):hover{background:var(--ink)}
-html body main .sa-card .zh-towns li:has(>a):hover a{color:#fff}
+html body main .sa-card .zh-towns li{border:1px solid var(--line);padding:8px 16px;font-size:.86rem;letter-spacing:.02em;color:var(--muted);background:var(--wash);margin:0!important}
+html body main .sa-card .zh-towns li a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(0,0,0,.3);color:var(--ink)}
+html body main .sa-card .zh-towns li:has(>a){border-color:var(--line);background:#fff}
+html body main .sa-card .zh-towns li:has(>a):hover{background:var(--ink);border-color:var(--ink)}
+html body main .sa-card .zh-towns li:has(>a):hover a{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
 @media (max-width:860px){html body main .zh-areas{grid-template-columns:1fr}}
 
 /* sketch backdrops dialed down site wide */
