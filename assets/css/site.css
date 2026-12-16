@@ -1464,3 +1464,6 @@ html body main :is(.pair-copy,.ab-svc>div)>h2::after,html body main :is(.pair-co
 /* Phone: Google Reviews heading centered to match the centered widget below it */
 @media (max-width:760px){html body main section.feed>h2.h-sec{text-align:center!important}
 html body main section.feed>h2.h-sec::after{margin-left:auto!important;margin-right:auto!important}}
+/* Phone: Presidents Message button centered with room to breathe */
+@media (max-width:760px){html body main .pa-row .btn{display:inline-flex;margin:26px auto 10px!important}
+html body main .pa-row .pa-txt{text-align:center}}
